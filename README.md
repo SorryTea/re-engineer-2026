@@ -19,6 +19,14 @@ wyświetla tylko komunikat o gotowości środowiska.
 
 ## Sprawdzanie zmian
 
+Zainstaluj lokalny hook formatujący pliki Python przed commitem:
+
+```sh
+uv run --locked pre-commit install --config .github/pre-commit.yaml
+```
+
+Pełne kontrole uruchom ręcznie:
+
 ```sh
 uv run --locked ruff check .
 uv run --locked ruff format --check .
