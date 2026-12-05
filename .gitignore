@@ -11,8 +11,10 @@ __pycache__/
 .vscode/
 .DS_Store
 Thumbs.db
-
 REalityOrIlusion/
 __MACOSX/
 data/
 out/
+outputs/
+ZADANIE 4/
+
