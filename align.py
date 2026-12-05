@@ -1,8 +1,8 @@
 """CLI for the alignment stage: ``uv run align.py``.
 
-Processes every pair in ``data/inputs.json``, writes ``out/<id>/aligned_ref.png``,
-``valid_mask.png`` and ``status.json``, and prints the IoU of our ``valid_mask``
-against the ground-truth one when ``data/ground_truth.json`` is present.
+Processes every pair in ``REalityOrIlusion/inputs.json``, writes
+``out/<id>/aligned_ref.png``, ``valid_mask.png`` and ``status.json``, and prints the IoU
+of our ``valid_mask`` against the ground-truth one when ``ground_truth.json`` is present.
 The algorithm itself lives in :mod:`roi.align`.
 """
 
@@ -13,9 +13,9 @@ import cv2
 import numpy as np
 
 from roi.align import align_with_details
-from roi.io import load_pairs, read_image, read_mask
+from roi.io import DATA_DIR, load_pairs, read_image, read_mask
 
-DATA = Path("data")
+DATA = DATA_DIR  # team-standard dataset location, see roi/io.py
 OUT = Path("out")
 
 
