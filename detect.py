@@ -107,8 +107,14 @@ def detect_change(
     blur_sigma: float = 1.2,
     diff_floor: int = 18,
     min_valid_fraction: float = 0.02,
-    min_component_area: int = 200,
+    min_component_area: int = 500,
     morph_kernel: int = 5,
+    boundary_erode_px: int = 14,
+    mad_k: float = 3.0,
+    use_gradient_gate: bool = True,
+    grad_component_min: float = 12.0,
+    decision_area_ratio: float = 0.0,
+    top_component_ratio: float = 0.002,
 ) -> DetectionResult:
     """Detect physical changes between an aligned reference and a query.
 
@@ -126,6 +132,22 @@ def detect_change(
     min_component_area : Connected components smaller than this (in pixels) are
         dropped from the final mask.
     morph_kernel : Square kernel size used for open+close cleanup.
+    boundary_erode_px : Pixels to erode from ``valid_mask`` before thresholding, so
+        residuals from imperfect alignment near the warped-reference boundary do
+        not count as change. The returned ``valid_mask`` is untouched by this.
+    mad_k : Robust threshold multiplier applied to ``median + mad_k * MAD`` of the
+        intensity residual inside the eroded region. Prevents high-noise pairs
+        (strong illumination/exposure drift) from flooding Otsu.
+    use_gradient_gate : If True, each surviving connected component must have a
+        median gradient-magnitude residual above ``grad_component_min`` to be
+        kept. Smooth illumination drifts have near-zero gradient residual and
+        are filtered out; missing/moved physical parts stay.
+    grad_component_min : Per-component gradient-residual floor.
+    decision_area_ratio : Minimum (changed_area / scoring_area) to declare a
+        defect at the pair level.
+    top_component_ratio : Minimum (largest_component_area / scoring_area) to
+        declare a defect. Distinguishes a compact structural change from a halo
+        of small residuals.
     """
     if reference.shape[:2] != query.shape[:2]:
         raise ValueError(
@@ -161,39 +183,81 @@ def detect_change(
         diff = cv2.GaussianBlur(diff, (0, 0), sigmaX=blur_sigma, sigmaY=blur_sigma)
     diff_u8 = np.clip(diff, 0, 255).astype(np.uint8)
 
-    region_values = diff_u8[valid > 0]
+    scoring = valid.copy()
+    if boundary_erode_px > 0:
+        k_er = 2 * boundary_erode_px + 1
+        scoring = cv2.erode(scoring, cv2.getStructuringElement(cv2.MORPH_RECT, (k_er, k_er)))
+
+    region_values = diff_u8[scoring > 0]
+    if region_values.size < 100:
+        return DetectionResult(
+            decision=DECISION_UNCERTAIN,
+            change_mask=empty_mask,
+            changed_area_px=0,
+            valid_area_px=valid_area,
+            reason="scoring region too small after boundary erosion",
+        )
     otsu_thr = _otsu_in_region(region_values)
-    threshold = max(float(diff_floor), otsu_thr)
+    med = float(np.median(region_values))
+    mad = float(np.median(np.abs(region_values.astype(np.float32) - med))) + 1e-3
+    mad_thr = med + mad_k * mad
+    threshold = max(float(diff_floor), otsu_thr, mad_thr)
 
     raw = (diff_u8 >= threshold).astype(np.uint8) * 255
-    raw[valid == 0] = 0
+    raw[scoring == 0] = 0
+
+    if use_gradient_gate:
+        gx_r = cv2.Sobel(ref_adj, cv2.CV_32F, 1, 0, ksize=3)
+        gy_r = cv2.Sobel(ref_adj, cv2.CV_32F, 0, 1, ksize=3)
+        gm_r = np.hypot(gx_r, gy_r)
+        gx_q = cv2.Sobel(qry_gray.astype(np.float32), cv2.CV_32F, 1, 0, ksize=3)
+        gy_q = cv2.Sobel(qry_gray.astype(np.float32), cv2.CV_32F, 0, 1, ksize=3)
+        gm_q = np.hypot(gx_q, gy_q)
+        gdiff = np.abs(gm_q - gm_r)
+    else:
+        gdiff = None
 
     if morph_kernel >= 3:
         k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (morph_kernel, morph_kernel))
         raw = cv2.morphologyEx(raw, cv2.MORPH_OPEN, k)
         raw = cv2.morphologyEx(raw, cv2.MORPH_CLOSE, k)
-        raw[valid == 0] = 0
+        raw[scoring == 0] = 0
 
     num, labels, stats, _ = cv2.connectedComponentsWithStats(raw, connectivity=8)
     cleaned = np.zeros_like(raw)
     kept_area = 0
+    top_area = 0
     for i in range(1, num):
         area = int(stats[i, cv2.CC_STAT_AREA])
-        if area >= min_component_area:
-            cleaned[labels == i] = 255
-            kept_area += area
+        if area < min_component_area:
+            continue
+        if gdiff is not None:
+            comp = labels == i
+            if float(np.median(gdiff[comp])) < grad_component_min:
+                continue
+        cleaned[labels == i] = 255
+        kept_area += area
+        if area > top_area:
+            top_area = area
 
-    if kept_area > 0:
+    scoring_area = int((scoring > 0).sum())
+    ratio_den = max(scoring_area, 1)
+    area_ratio = kept_area / ratio_den
+    top_ratio = top_area / ratio_den
+    if area_ratio >= decision_area_ratio and top_ratio >= top_component_ratio:
         decision = DECISION_DEFECT
         reason = (
-            f"{kept_area} px of change retained after cleanup "
-            f"(threshold={threshold:.1f}, min_area={min_component_area})"
+            f"{kept_area} px kept, top_comp={top_area} "
+            f"(area_ratio={area_ratio:.4f}, top_ratio={top_ratio:.4f}, "
+            f"threshold={threshold:.1f})"
         )
     else:
         decision = DECISION_NO_DEFECT
         reason = (
-            f"no component above {min_component_area} px "
-            f"(threshold={threshold:.1f}, valid_area={valid_area})"
+            f"{kept_area} px kept, top_comp={top_area} "
+            f"(area_ratio={area_ratio:.4f} < {decision_area_ratio} "
+            f"or top_ratio={top_ratio:.4f} < {top_component_ratio}; "
+            f"threshold={threshold:.1f})"
         )
 
     return DetectionResult(
