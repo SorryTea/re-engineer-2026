@@ -17,6 +17,13 @@ import numpy as np
 
 from roi.contracts import AlignStatus, validate_mask, validate_mask_pair
 
+# TEAM STANDARD: the dataset lives in REalityOrIlusion/ at the repository root (gitignored),
+# with inputs.json and ground_truth.json directly inside it. Every script and test must
+# import these constants instead of hardcoding its own path.
+DATA_DIR = Path("REalityOrIlusion")
+INPUTS_PATH = DATA_DIR / "inputs.json"
+GROUND_TRUTH_PATH = DATA_DIR / "ground_truth.json"
+
 RESULTS_FILENAME = "results.json"
 CHANGE_MASK_FILENAME = "change_mask.png"
 VALID_MASK_FILENAME = "valid_mask.png"

@@ -19,7 +19,7 @@ from pathlib import Path
 from roi.align import align as real_align
 from roi.detect import detect as real_detect
 from roi.gallery import write_gallery
-from roi.io import PairInput, PairRecord, load_pairs
+from roi.io import INPUTS_PATH, PairInput, PairRecord, load_pairs
 from roi.oracle import (
     GroundTruthMasks,
     load_ground_truth_masks,
@@ -30,7 +30,7 @@ from roi.pipeline import AlignerFactory, DetectorFactory, run_pipeline
 from roi.stubs import empty_detect, identity_align
 from roi.visualize import write_overlays
 
-DEFAULT_INPUTS = Path("REalityOrIlusion/inputs.json")
+DEFAULT_INPUTS = INPUTS_PATH  # team-standard dataset location, see roi/io.py
 DEFAULT_OUT = Path("outputs")
 GROUND_TRUTH_FILENAME = "ground_truth.json"
 EXIT_USAGE_ERROR = 2

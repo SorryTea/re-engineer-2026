@@ -7,8 +7,6 @@ region, the same edit outside the valid region, and an empty valid mask.
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import cv2
 import numpy as np
 import pytest
@@ -19,6 +17,7 @@ from detect import (
     DECISION_UNCERTAIN,
     detect_change,
 )
+from roi.io import DATA_DIR
 
 H, W = 240, 320
 
@@ -99,7 +98,7 @@ def test_mismatched_shapes_raise() -> None:
         detect_change(img, bad, _full_valid_mask())
 
 
-DATASET = Path("ZADANIE 4/REalityOrIlusion/REalityOrIlusion")
+DATASET = DATA_DIR  # team-standard dataset location, see roi/io.py
 
 
 @pytest.mark.skipif(not DATASET.exists(), reason="MPI-PCB sample data not present")
