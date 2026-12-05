@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><title>Reality or Illusion – demo</title>
+<style>
+body{margin:0;background:#111;color:#eee;font-family:Segoe UI,Arial,sans-serif}
+header{padding:24px 40px;border-bottom:1px solid #333}
+h1{margin:0 0 8px;font-size:34px}
+.lead{font-size:20px;color:#bbb;max-width:1400px}
+.legend{display:flex;gap:28px;margin-top:14px;font-size:18px}
+.sw{display:inline-block;width:22px;height:22px;vertical-align:middle;margin-right:8px;border-radius:3px}
+section{padding:28px 40px;border-bottom:1px solid #333}
+.top{display:flex;align-items:baseline;gap:24px;flex-wrap:wrap}
+.id{font-size:22px;color:#999}
+.verdict{font-size:40px;font-weight:700}
+.chg{color:#ff5a5a}.ok{color:#5ad17a}.unc{color:#ffb020}
+.badge{font-size:20px;padding:4px 14px;border-radius:20px;border:2px solid currentColor}
+.explain{font-size:22px;margin:10px 0 18px;max-width:1500px}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+figure{margin:0}
+figure img{width:100%;display:block;border-radius:6px;cursor:zoom-in}
+figcaption{font-size:20px;font-weight:600;padding:8px 0}
+.nums{font-size:22px;line-height:1.7}
+.nums b{font-size:28px}
+img.zoom{position:fixed;inset:0;width:100vw;height:100vh;object-fit:contain;background:#000e;z-index:9;cursor:zoom-out;border-radius:0}
+.hl{background:#1c1c24}.gt{font-size:18px;color:#aaa}.grp{padding:24px 40px 0;margin:0;font-size:28px;border-top:3px solid #444}nav{padding:10px 40px;font-size:18px}</style></head><body>
+<header>
+<h1>Reality or Illusion: czy płytka PCB naprawdę się zmieniła?</h1>
+<div class="lead">Dwa zdjęcia tej samej płytki: <b>etalon</b> (jak było) i <b>kontrola</b> (jak jest teraz, inny kąt, światło, przesłonięcia). System wyrównuje zdjęcia, porównuje tylko obszar, który da się porównać, i mówi, czy zmiana jest fizyczna, czy tylko pozorna.</div>
+<div class="legend">
+<span><span class="sw" style="background:#e02020"></span>czerwony = wykryta zmiana</span>
+<span><span class="sw" style="background:#555"></span>przyciemnione / szare = nie porównywane (poza kadrem lub zasłonięte)</span>
+<span>Kliknij zdjęcie, aby powiększyć</span>
+</div>
+</header>
+
+<h2 class="grp">Najważniejsze przykłady</h2><section class="hl">
+<div class="top"><span class="id">Para 003</span><span class="verdict ok">BRAK ZMIANY</span><span class="badge ok">pewność: OK</span>
+<span class="badge ok">✔ zgodne z prawdą</span>
+<span class="gt">prawda: brak zmiany · Tylko zmiany pozorne</span></div>
+<div class="explain"><b>Iluzja.</b> Inny kąt i inne oświetlenie, ale na płytce nic się nie zmieniło. System nie daje się nabrać: pusta maska, brak alarmu.</div>
+<div class="row">
+<figure><figcaption>1. Etalon</figcaption><img src="img/003_ref.jpg" loading="lazy"></figure>
+<figure><figcaption>2. Kontrola</figcaption><img src="img/003_query.jpg" loading="lazy"></figure>
+<figure><figcaption>3. Wynik systemu</figcaption><img src="img/003_overlay.jpg" loading="lazy"></figure>
+</div></section><section class="hl">
+<div class="top"><span class="id">Para 012</span><span class="verdict chg">ZMIANA WYKRYTA</span><span class="badge ok">pewność: OK</span>
+<span class="badge ok">✔ zgodne z prawdą</span>
+<span class="gt">prawda: zmiana · Ograniczona widoczność</span></div>
+<div class="explain"><b>Prawdziwa zmiana mimo przesłonięcia.</b> Szary prostokąt wyłączamy z porównania, nie zgadujemy. W reszcie płytki system wykrywa zmianę. Uczciwie: część czerwonych konturów na krawędziach wysokich układów to fałszywe alarmy z powodu paralaksy.</div>
+<div class="row">
+<figure><figcaption>1. Etalon</figcaption><img src="img/012_ref.jpg" loading="lazy"></figure>
+<figure><figcaption>2. Kontrola</figcaption><img src="img/012_query.jpg" loading="lazy"></figure>
+<figure><figcaption>3. Wynik systemu</figcaption><img src="img/012_overlay.jpg" loading="lazy"></figure>
+</div></section><section class="hl">
+<div class="top"><span class="id">Para 007</span><span class="verdict chg">ZMIANA WYKRYTA</span><span class="badge unc">pewność: NIEPEWNE</span>
+<span class="badge ok">✔ zgodne z prawdą</span>
+<span class="gt">prawda: zmiana · Zmiana fizyczna</span></div>
+<div class="explain"><b>System wie, kiedy nie jest pewien.</b> Zdjęcia słabo się dopasowują (mało wspólnych punktów), więc poprawna decyzja dostaje status „uncertain” do sprawdzenia przez człowieka.</div>
+<div class="row">
+<figure><figcaption>1. Etalon</figcaption><img src="img/007_ref.jpg" loading="lazy"></figure>
+<figure><figcaption>2. Kontrola</figcaption><img src="img/007_query.jpg" loading="lazy"></figure>
+<figure><figcaption>3. Wynik systemu</figcaption><img src="img/007_overlay.jpg" loading="lazy"></figure>
+</div></section><h2 class="grp">Tylko zmiany pozorne <span class="gt">(3/4 poprawnych decyzji w tej kategorii)</span></h2><section class="">
+<div class="top"><span class="id">Para 002</span><span class="verdict ok">BRAK ZMIANY</span><span class="badge ok">pewność: OK</span>
+<span class="badge ok">✔ zgodne z prawdą</span>
+<span class="gt">prawda: brak zmiany · Tylko zmiany pozorne</span></div>
+<div class="explain"><b>Tylko zmiany pozorne.</b> Inny kąt, światło, odblaski lub szum, ale płytka fizycznie ta sama. Poprawnie: system nie dał się nabrać, brak alarmu.</div>
+<div class="row">
+<figure><figcaption>1. Etalon</figcaption><img src="img/002_ref.jpg" loading="lazy"></figure>
+<figure><figcaption>2. Kontrola</figcaption><img src="img/002_query.jpg" loading="lazy"></figure>
+<figure><figcaption>3. Wynik systemu</figcaption><img src="img/002_overlay.jpg" loading="lazy"></figure>
+</div></section><section class="">
+<div class="top"><span class="id">Para 004</span><span class="verdict ok">BRAK ZMIANY</span><span class="badge ok">pewność: OK</span>
+<span class="badge ok">✔ zgodne z prawdą</span>
+<span class="gt">prawda: brak zmiany · Tylko zmiany pozorne</span></div>
+<div class="explain"><b>Tylko zmiany pozorne.</b> Inny kąt, światło, odblaski lub szum, ale płytka fizycznie ta sama. Poprawnie: system nie dał się nabrać, brak alarmu.</div>
+<div class="row">
+<figure><figcaption>1. Etalon</figcaption><img src="img/004_ref.jpg" loading="lazy"></figure>
+<figure><figcaption>2. Kontrola</figcaption><img src="img/004_query.jpg" loading="lazy"></figure>
+<figure><figcaption>3. Wynik systemu</figcaption><img src="img/004_overlay.jpg" loading="lazy"></figure>
+</div></section><section class="">
+<div class="top"><span class="id">Para 014</span><span class="verdict chg">ZMIANA WYKRYTA</span><span class="badge ok">pewność: OK</span>
+<span class="badge chg">✘ niezgodne z prawdą</span>
+<span class="gt">prawda: brak zmiany · Tylko zmiany pozorne</span></div>
+<div class="explain"><b>Tylko zmiany pozorne.</b> Inny kąt, światło, odblaski lub szum, ale płytka fizycznie ta sama. Błąd: fałszywy alarm. Krawędzie i cienie wysokich elementów przesuwają się przez paralaksę i wyglądają jak zmiana.</div>
+<div class="row">
+<figure><figcaption>1. Etalon</figcaption><img src="img/014_ref.jpg" loading="lazy"></figure>
+<figure><figcaption>2. Kontrola</figcaption><img src="img/014_query.jpg" loading="lazy"></figure>
+<figure><figcaption>3. Wynik systemu</figcaption><img src="img/014_overlay.jpg" loading="lazy"></figure>
+</div></section><h2 class="grp">Zmiana fizyczna <span class="gt">(4/4 poprawnych decyzji w tej kategorii)</span></h2><section class="">
+<div class="top"><span class="id">Para 001</span><span class="verdict chg">ZMIANA WYKRYTA</span><span class="badge ok">pewność: OK</span>
+<span class="badge ok">✔ zgodne z prawdą</span>
+<span class="gt">prawda: zmiana · Zmiana fizyczna</span></div>
+<div class="explain"><b>Zmiana fizyczna.</b> Na płytce brakuje elementu, element dodano lub dodano przewód. Poprawnie: system wykrył zmianę.</div>
+<div class="row">
+<figure><figcaption>1. Etalon</figcaption><img src="img/001_ref.jpg" loading="lazy"></figure>
+<figure><figcaption>2. Kontrola</figcaption><img src="img/001_query.jpg" loading="lazy"></figure>
+<figure><figcaption>3. Wynik systemu</figcaption><img src="img/001_overlay.jpg" loading="lazy"></figure>
+</div></section><section class="">
+<div class="top"><span class="id">Para 011</span><span class="verdict chg">ZMIANA WYKRYTA</span><span class="badge ok">pewność: OK</span>
+<span class="badge ok">✔ zgodne z prawdą</span>
+<span class="gt">prawda: zmiana · Zmiana fizyczna</span></div>
+<div class="explain"><b>Zmiana fizyczna.</b> Na płytce brakuje elementu, element dodano lub dodano przewód. Poprawnie: system wykrył zmianę.</div>
+<div class="row">
+<figure><figcaption>1. Etalon</figcaption><img src="img/011_ref.jpg" loading="lazy"></figure>
+<figure><figcaption>2. Kontrola</figcaption><img src="img/011_query.jpg" loading="lazy"></figure>
+<figure><figcaption>3. Wynik systemu</figcaption><img src="img/011_overlay.jpg" loading="lazy"></figure>
+</div></section><section class="">
+<div class="top"><span class="id">Para 013</span><span class="verdict chg">ZMIANA WYKRYTA</span><span class="badge ok">pewność: OK</span>
+<span class="badge ok">✔ zgodne z prawdą</span>
+<span class="gt">prawda: zmiana · Zmiana fizyczna</span></div>
+<div class="explain"><b>Zmiana fizyczna.</b> Na płytce brakuje elementu, element dodano lub dodano przewód. Poprawnie: system wykrył zmianę.</div>
+<div class="row">
+<figure><figcaption>1. Etalon</figcaption><img src="img/013_ref.jpg" loading="lazy"></figure>
+<figure><figcaption>2. Kontrola</figcaption><img src="img/013_query.jpg" loading="lazy"></figure>
+<figure><figcaption>3. Wynik systemu</figcaption><img src="img/013_overlay.jpg" loading="lazy"></figure>
+</div></section><h2 class="grp">Zmiana fizyczna + pozorne <span class="gt">(3/4 poprawnych decyzji w tej kategorii)</span></h2><section class="">
+<div class="top"><span class="id">Para 008</span><span class="verdict chg">ZMIANA WYKRYTA</span><span class="badge ok">pewność: OK</span>
+<span class="badge ok">✔ zgodne z prawdą</span>
+<span class="gt">prawda: zmiana · Zmiana fizyczna + pozorne</span></div>
+<div class="explain"><b>Zmiana fizyczna + pozorne.</b> Prawdziwa zmiana fizyczna, a do tego inne światło i kąt. Poprawnie: system wykrył zmianę.</div>
+<div class="row">
+<figure><figcaption>1. Etalon</figcaption><img src="img/008_ref.jpg" loading="lazy"></figure>
+<figure><figcaption>2. Kontrola</figcaption><img src="img/008_query.jpg" loading="lazy"></figure>
+<figure><figcaption>3. Wynik systemu</figcaption><img src="img/008_overlay.jpg" loading="lazy"></figure>
+</div></section><section class="">
+<div class="top"><span class="id">Para 009</span><span class="verdict chg">ZMIANA WYKRYTA</span><span class="badge ok">pewność: OK</span>
+<span class="badge ok">✔ zgodne z prawdą</span>
+<span class="gt">prawda: zmiana · Zmiana fizyczna + pozorne</span></div>
+<div class="explain"><b>Zmiana fizyczna + pozorne.</b> Prawdziwa zmiana fizyczna, a do tego inne światło i kąt. Poprawnie: system wykrył zmianę.</div>
+<div class="row">
+<figure><figcaption>1. Etalon</figcaption><img src="img/009_ref.jpg" loading="lazy"></figure>
+<figure><figcaption>2. Kontrola</figcaption><img src="img/009_query.jpg" loading="lazy"></figure>
+<figure><figcaption>3. Wynik systemu</figcaption><img src="img/009_overlay.jpg" loading="lazy"></figure>
+</div></section><section class="">
+<div class="top"><span class="id">Para 010</span><span class="verdict chg">ZMIANA WYKRYTA</span><span class="badge ok">pewność: OK</span>
+<span class="badge ok">✔ zgodne z prawdą</span>
+<span class="gt">prawda: zmiana · Zmiana fizyczna + pozorne</span></div>
+<div class="explain"><b>Zmiana fizyczna + pozorne.</b> Prawdziwa zmiana fizyczna, a do tego inne światło i kąt. Poprawnie: system wykrył zmianę.</div>
+<div class="row">
+<figure><figcaption>1. Etalon</figcaption><img src="img/010_ref.jpg" loading="lazy"></figure>
+<figure><figcaption>2. Kontrola</figcaption><img src="img/010_query.jpg" loading="lazy"></figure>
+<figure><figcaption>3. Wynik systemu</figcaption><img src="img/010_overlay.jpg" loading="lazy"></figure>
+</div></section><section class="">
+<div class="top"><span class="id">Para 016</span><span class="verdict ok">BRAK ZMIANY</span><span class="badge ok">pewność: OK</span>
+<span class="badge chg">✘ niezgodne z prawdą</span>
+<span class="gt">prawda: zmiana · Zmiana fizyczna + pozorne</span></div>
+<div class="explain"><b>Zmiana fizyczna + pozorne.</b> Prawdziwa zmiana fizyczna, a do tego inne światło i kąt. Błąd: zmiana pominięta. Była za mała lub za słaba dla progu decyzji.</div>
+<div class="row">
+<figure><figcaption>1. Etalon</figcaption><img src="img/016_ref.jpg" loading="lazy"></figure>
+<figure><figcaption>2. Kontrola</figcaption><img src="img/016_query.jpg" loading="lazy"></figure>
+<figure><figcaption>3. Wynik systemu</figcaption><img src="img/016_overlay.jpg" loading="lazy"></figure>
+</div></section><h2 class="grp">Ograniczona widoczność <span class="gt">(2/4 poprawnych decyzji w tej kategorii)</span></h2><section class="">
+<div class="top"><span class="id">Para 005</span><span class="verdict chg">ZMIANA WYKRYTA</span><span class="badge ok">pewność: OK</span>
+<span class="badge chg">✘ niezgodne z prawdą</span>
+<span class="gt">prawda: brak zmiany · Ograniczona widoczność</span></div>
+<div class="explain"><b>Ograniczona widoczność.</b> Część płytki jest zasłonięta; ten obszar wyłączamy z porównania. Błąd: fałszywy alarm. Krawędzie i cienie wysokich elementów przesuwają się przez paralaksę i wyglądają jak zmiana.</div>
+<div class="row">
+<figure><figcaption>1. Etalon</figcaption><img src="img/005_ref.jpg" loading="lazy"></figure>
+<figure><figcaption>2. Kontrola</figcaption><img src="img/005_query.jpg" loading="lazy"></figure>
+<figure><figcaption>3. Wynik systemu</figcaption><img src="img/005_overlay.jpg" loading="lazy"></figure>
+</div></section><section class="">
+<div class="top"><span class="id">Para 006</span><span class="verdict chg">ZMIANA WYKRYTA</span><span class="badge ok">pewność: OK</span>
+<span class="badge ok">✔ zgodne z prawdą</span>
+<span class="gt">prawda: zmiana · Ograniczona widoczność</span></div>
+<div class="explain"><b>Ograniczona widoczność.</b> Część płytki jest zasłonięta; ten obszar wyłączamy z porównania. Poprawnie: system wykrył zmianę.</div>
+<div class="row">
+<figure><figcaption>1. Etalon</figcaption><img src="img/006_ref.jpg" loading="lazy"></figure>
+<figure><figcaption>2. Kontrola</figcaption><img src="img/006_query.jpg" loading="lazy"></figure>
+<figure><figcaption>3. Wynik systemu</figcaption><img src="img/006_overlay.jpg" loading="lazy"></figure>
+</div></section><section class="">
+<div class="top"><span class="id">Para 015</span><span class="verdict chg">ZMIANA WYKRYTA</span><span class="badge ok">pewność: OK</span>
+<span class="badge chg">✘ niezgodne z prawdą</span>
+<span class="gt">prawda: brak zmiany · Ograniczona widoczność</span></div>
+<div class="explain"><b>Ograniczona widoczność.</b> Część płytki jest zasłonięta; ten obszar wyłączamy z porównania. Błąd: fałszywy alarm. Krawędzie i cienie wysokich elementów przesuwają się przez paralaksę i wyglądają jak zmiana.</div>
+<div class="row">
+<figure><figcaption>1. Etalon</figcaption><img src="img/015_ref.jpg" loading="lazy"></figure>
+<figure><figcaption>2. Kontrola</figcaption><img src="img/015_query.jpg" loading="lazy"></figure>
+<figure><figcaption>3. Wynik systemu</figcaption><img src="img/015_overlay.jpg" loading="lazy"></figure>
+</div></section><section class="nums">
+<h2>Wyniki na 16 parach publicznych</h2>
+Wyrównanie i obszar porównywalny: IoU <b>0,990</b><br>
+Decyzja zmiana / brak zmiany: <b>12 z 16</b> poprawnie, F1 <b>0,82</b> (3 fałszywe alarmy, 1 pominięcie)<br>
+Dokładność maski zmian: średnie F1 <b>0,23</b>, słaby punkt: paralaksa wysokich elementów<br>
+Działa offline, na CPU, bez trenowania.
+</section>
+<script>
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>i.classList.toggle('zoom'));
+</script>
+</body></html>
