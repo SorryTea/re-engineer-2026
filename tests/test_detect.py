@@ -98,6 +98,27 @@ def test_mismatched_shapes_raise() -> None:
         detect_change(img, bad, _full_valid_mask())
 
 
+def test_low_contrast_edit_decision_depends_only_on_peak_floor() -> None:
+    """A dim defect (peak residual ~110) must be no_defect at the default floor
+    (140), yet still flip to defect when the peak floor is disabled. The change
+    mask itself must be identical in both runs."""
+    ref = _base_image()
+    qry = ref.copy()
+    cv2.rectangle(qry, (160, 60), (200, 110), (40, 40, 40), thickness=-1)
+    valid = _full_valid_mask()
+
+    default = detect_change(ref, qry, valid)
+    assert default.decision == DECISION_NO_DEFECT, default.reason
+    assert default.changed_area_px > 0, "mask generation must be unchanged"
+
+    no_floor = detect_change(ref, qry, valid, top_peak_residual=0)
+    assert no_floor.decision == DECISION_DEFECT, no_floor.reason
+
+    assert np.array_equal(default.change_mask, no_floor.change_mask), (
+        "peak floor must change the decision only, not the generated mask"
+    )
+
+
 DATASET = DATA_DIR  # team-standard dataset location, see roi/io.py
 
 
