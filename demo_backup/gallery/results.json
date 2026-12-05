@@ -1,0 +1,162 @@
+[
+  {
+    "id": "roi_p_001",
+    "has_change": true,
+    "status": "ok",
+    "score": 0.04960912581770879,
+    "change_mask": "roi_p_001/change_mask.png",
+    "valid_mask": "roi_p_001/valid_mask.png",
+    "reason": "",
+    "runtime_s": 9.227
+  },
+  {
+    "id": "roi_p_002",
+    "has_change": false,
+    "status": "ok",
+    "score": 0.0,
+    "change_mask": "roi_p_002/change_mask.png",
+    "valid_mask": "roi_p_002/valid_mask.png",
+    "reason": "",
+    "runtime_s": 11.621
+  },
+  {
+    "id": "roi_p_003",
+    "has_change": false,
+    "status": "ok",
+    "score": 0.0,
+    "change_mask": "roi_p_003/change_mask.png",
+    "valid_mask": "roi_p_003/valid_mask.png",
+    "reason": "",
+    "runtime_s": 12.706
+  },
+  {
+    "id": "roi_p_004",
+    "has_change": false,
+    "status": "ok",
+    "score": 0.0,
+    "change_mask": "roi_p_004/change_mask.png",
+    "valid_mask": "roi_p_004/valid_mask.png",
+    "reason": "",
+    "runtime_s": 13.785
+  },
+  {
+    "id": "roi_p_005",
+    "has_change": true,
+    "status": "ok",
+    "score": 0.07566786161637892,
+    "change_mask": "roi_p_005/change_mask.png",
+    "valid_mask": "roi_p_005/valid_mask.png",
+    "reason": "",
+    "runtime_s": 11.35
+  },
+  {
+    "id": "roi_p_006",
+    "has_change": true,
+    "status": "ok",
+    "score": 0.05439298309360666,
+    "change_mask": "roi_p_006/change_mask.png",
+    "valid_mask": "roi_p_006/valid_mask.png",
+    "reason": "",
+    "runtime_s": 15.939
+  },
+  {
+    "id": "roi_p_007",
+    "has_change": true,
+    "status": "uncertain",
+    "score": 0.035799874424666235,
+    "change_mask": "roi_p_007/change_mask.png",
+    "valid_mask": "roi_p_007/valid_mask.png",
+    "reason": "few inliers or high reprojection error",
+    "runtime_s": 17.192
+  },
+  {
+    "id": "roi_p_008",
+    "has_change": true,
+    "status": "ok",
+    "score": 0.0375023751372026,
+    "change_mask": "roi_p_008/change_mask.png",
+    "valid_mask": "roi_p_008/valid_mask.png",
+    "reason": "",
+    "runtime_s": 13.436
+  },
+  {
+    "id": "roi_p_009",
+    "has_change": true,
+    "status": "ok",
+    "score": 0.04494509313794709,
+    "change_mask": "roi_p_009/change_mask.png",
+    "valid_mask": "roi_p_009/valid_mask.png",
+    "reason": "",
+    "runtime_s": 10.534
+  },
+  {
+    "id": "roi_p_010",
+    "has_change": true,
+    "status": "ok",
+    "score": 0.035697508538965014,
+    "change_mask": "roi_p_010/change_mask.png",
+    "valid_mask": "roi_p_010/valid_mask.png",
+    "reason": "",
+    "runtime_s": 14.633
+  },
+  {
+    "id": "roi_p_011",
+    "has_change": true,
+    "status": "ok",
+    "score": 0.07179578188865696,
+    "change_mask": "roi_p_011/change_mask.png",
+    "valid_mask": "roi_p_011/valid_mask.png",
+    "reason": "",
+    "runtime_s": 14.31
+  },
+  {
+    "id": "roi_p_012",
+    "has_change": true,
+    "status": "ok",
+    "score": 0.05510487463176855,
+    "change_mask": "roi_p_012/change_mask.png",
+    "valid_mask": "roi_p_012/valid_mask.png",
+    "reason": "",
+    "runtime_s": 14.426
+  },
+  {
+    "id": "roi_p_013",
+    "has_change": true,
+    "status": "ok",
+    "score": 0.030419070492633867,
+    "change_mask": "roi_p_013/change_mask.png",
+    "valid_mask": "roi_p_013/valid_mask.png",
+    "reason": "",
+    "runtime_s": 11.788
+  },
+  {
+    "id": "roi_p_014",
+    "has_change": true,
+    "status": "ok",
+    "score": 0.03782585599614278,
+    "change_mask": "roi_p_014/change_mask.png",
+    "valid_mask": "roi_p_014/valid_mask.png",
+    "reason": "",
+    "runtime_s": 10.942
+  },
+  {
+    "id": "roi_p_015",
+    "has_change": true,
+    "status": "ok",
+    "score": 0.07944948510196348,
+    "change_mask": "roi_p_015/change_mask.png",
+    "valid_mask": "roi_p_015/valid_mask.png",
+    "reason": "",
+    "runtime_s": 11.687
+  },
+  {
+    "id": "roi_p_016",
+    "has_change": false,
+    "status": "ok",
+    "score": 0.0,
+    "change_mask": "roi_p_016/change_mask.png",
+    "valid_mask": "roi_p_016/valid_mask.png",
+    "reason": "",
+    "runtime_s": 16.077
+  }
+]

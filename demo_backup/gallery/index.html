@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Reality or Illusion</title>
+<style>
+:root { --bg: #f6f7f9; --card: #fff; --text: #1d2125; --muted: #5b6570; --line: #dde1e6;
+        --change: #c62828; --clear: #2e7d32; --ok: #2e7d32; --uncertain: #b26a00;
+        --failed: #6b7280; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #15181c; --card: #1f2328; --text: #e6e8eb; --muted: #9aa4ae;
+          --line: #333a42; --change: #ef5350; --clear: #66bb6a; --ok: #66bb6a;
+          --uncertain: #ffb74d; --failed: #9aa4ae; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px 16px; background: var(--bg); color: var(--text);
+       font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { max-width: 1400px; margin: 0 auto 20px; }
+h1 { margin: 0 0 4px; font-size: 24px; }
+.summary { color: var(--muted); margin: 0; }
+main { max-width: 1400px; margin: 0 auto; display: grid; gap: 16px;
+       grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+        overflow: hidden; }
+.card img { display: block; width: 100%; height: auto; }
+.placeholder { aspect-ratio: 16 / 11; display: grid; place-items: center;
+               color: var(--muted); background: var(--line); }
+.meta { padding: 12px 14px 14px; }
+.meta h2 { margin: 0 0 6px; font-size: 17px; font-family: ui-monospace, monospace; }
+.badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.badge { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+         border: 1px solid currentColor; }
+.change { color: var(--change); } .clear { color: var(--clear); }
+.ok { color: var(--ok); } .uncertain { color: var(--uncertain); }
+.failed { color: var(--failed); }
+.numbers, .reason, .links { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+a { color: inherit; }
+</style>
+</head>
+<body>
+<header><h1>Reality or Illusion</h1><p class='summary'>16 pairs · 12 with change · 4 without · 15 ok, 1 uncertain, 0 failed · <a href='results.json'>results.json</a></p></header>
+<main>
+<article class='card'><a href='roi_p_001/overlay.jpg'><img src="roi_p_001/overlay.jpg" alt='Overlay for roi_p_001' loading='lazy'></a><div class='meta'><h2>roi_p_001</h2><div class='badges'><span class='badge change'>Change detected</span><span class='badge ok'>ok</span></div><p class='numbers'>score 0.0496 · 9.23 s</p><p class='links'><a href='roi_p_001/change_mask.png'>change mask</a> · <a href='roi_p_001/valid_mask.png'>valid mask</a></p></div></article>
+<article class='card'><a href='roi_p_002/overlay.jpg'><img src="roi_p_002/overlay.jpg" alt='Overlay for roi_p_002' loading='lazy'></a><div class='meta'><h2>roi_p_002</h2><div class='badges'><span class='badge clear'>No change</span><span class='badge ok'>ok</span></div><p class='numbers'>score 0.0000 · 11.62 s</p><p class='links'><a href='roi_p_002/change_mask.png'>change mask</a> · <a href='roi_p_002/valid_mask.png'>valid mask</a></p></div></article>
+<article class='card'><a href='roi_p_003/overlay.jpg'><img src="roi_p_003/overlay.jpg" alt='Overlay for roi_p_003' loading='lazy'></a><div class='meta'><h2>roi_p_003</h2><div class='badges'><span class='badge clear'>No change</span><span class='badge ok'>ok</span></div><p class='numbers'>score 0.0000 · 12.71 s</p><p class='links'><a href='roi_p_003/change_mask.png'>change mask</a> · <a href='roi_p_003/valid_mask.png'>valid mask</a></p></div></article>
+<article class='card'><a href='roi_p_004/overlay.jpg'><img src="roi_p_004/overlay.jpg" alt='Overlay for roi_p_004' loading='lazy'></a><div class='meta'><h2>roi_p_004</h2><div class='badges'><span class='badge clear'>No change</span><span class='badge ok'>ok</span></div><p class='numbers'>score 0.0000 · 13.79 s</p><p class='links'><a href='roi_p_004/change_mask.png'>change mask</a> · <a href='roi_p_004/valid_mask.png'>valid mask</a></p></div></article>
+<article class='card'><a href='roi_p_005/overlay.jpg'><img src="roi_p_005/overlay.jpg" alt='Overlay for roi_p_005' loading='lazy'></a><div class='meta'><h2>roi_p_005</h2><div class='badges'><span class='badge change'>Change detected</span><span class='badge ok'>ok</span></div><p class='numbers'>score 0.0757 · 11.35 s</p><p class='links'><a href='roi_p_005/change_mask.png'>change mask</a> · <a href='roi_p_005/valid_mask.png'>valid mask</a></p></div></article>
+<article class='card'><a href='roi_p_006/overlay.jpg'><img src="roi_p_006/overlay.jpg" alt='Overlay for roi_p_006' loading='lazy'></a><div class='meta'><h2>roi_p_006</h2><div class='badges'><span class='badge change'>Change detected</span><span class='badge ok'>ok</span></div><p class='numbers'>score 0.0544 · 15.94 s</p><p class='links'><a href='roi_p_006/change_mask.png'>change mask</a> · <a href='roi_p_006/valid_mask.png'>valid mask</a></p></div></article>
+<article class='card'><a href='roi_p_007/overlay.jpg'><img src="roi_p_007/overlay.jpg" alt='Overlay for roi_p_007' loading='lazy'></a><div class='meta'><h2>roi_p_007</h2><div class='badges'><span class='badge change'>Change detected</span><span class='badge uncertain'>uncertain</span></div><p class='numbers'>score 0.0358 · 17.19 s</p><p class='reason'>few inliers or high reprojection error</p><p class='links'><a href='roi_p_007/change_mask.png'>change mask</a> · <a href='roi_p_007/valid_mask.png'>valid mask</a></p></div></article>
+<article class='card'><a href='roi_p_008/overlay.jpg'><img src="roi_p_008/overlay.jpg" alt='Overlay for roi_p_008' loading='lazy'></a><div class='meta'><h2>roi_p_008</h2><div class='badges'><span class='badge change'>Change detected</span><span class='badge ok'>ok</span></div><p class='numbers'>score 0.0375 · 13.44 s</p><p class='links'><a href='roi_p_008/change_mask.png'>change mask</a> · <a href='roi_p_008/valid_mask.png'>valid mask</a></p></div></article>
+<article class='card'><a href='roi_p_009/overlay.jpg'><img src="roi_p_009/overlay.jpg" alt='Overlay for roi_p_009' loading='lazy'></a><div class='meta'><h2>roi_p_009</h2><div class='badges'><span class='badge change'>Change detected</span><span class='badge ok'>ok</span></div><p class='numbers'>score 0.0449 · 10.53 s</p><p class='links'><a href='roi_p_009/change_mask.png'>change mask</a> · <a href='roi_p_009/valid_mask.png'>valid mask</a></p></div></article>
+<article class='card'><a href='roi_p_010/overlay.jpg'><img src="roi_p_010/overlay.jpg" alt='Overlay for roi_p_010' loading='lazy'></a><div class='meta'><h2>roi_p_010</h2><div class='badges'><span class='badge change'>Change detected</span><span class='badge ok'>ok</span></div><p class='numbers'>score 0.0357 · 14.63 s</p><p class='links'><a href='roi_p_010/change_mask.png'>change mask</a> · <a href='roi_p_010/valid_mask.png'>valid mask</a></p></div></article>
+<article class='card'><a href='roi_p_011/overlay.jpg'><img src="roi_p_011/overlay.jpg" alt='Overlay for roi_p_011' loading='lazy'></a><div class='meta'><h2>roi_p_011</h2><div class='badges'><span class='badge change'>Change detected</span><span class='badge ok'>ok</span></div><p class='numbers'>score 0.0718 · 14.31 s</p><p class='links'><a href='roi_p_011/change_mask.png'>change mask</a> · <a href='roi_p_011/valid_mask.png'>valid mask</a></p></div></article>
+<article class='card'><a href='roi_p_012/overlay.jpg'><img src="roi_p_012/overlay.jpg" alt='Overlay for roi_p_012' loading='lazy'></a><div class='meta'><h2>roi_p_012</h2><div class='badges'><span class='badge change'>Change detected</span><span class='badge ok'>ok</span></div><p class='numbers'>score 0.0551 · 14.43 s</p><p class='links'><a href='roi_p_012/change_mask.png'>change mask</a> · <a href='roi_p_012/valid_mask.png'>valid mask</a></p></div></article>
+<article class='card'><a href='roi_p_013/overlay.jpg'><img src="roi_p_013/overlay.jpg" alt='Overlay for roi_p_013' loading='lazy'></a><div class='meta'><h2>roi_p_013</h2><div class='badges'><span class='badge change'>Change detected</span><span class='badge ok'>ok</span></div><p class='numbers'>score 0.0304 · 11.79 s</p><p class='links'><a href='roi_p_013/change_mask.png'>change mask</a> · <a href='roi_p_013/valid_mask.png'>valid mask</a></p></div></article>
+<article class='card'><a href='roi_p_014/overlay.jpg'><img src="roi_p_014/overlay.jpg" alt='Overlay for roi_p_014' loading='lazy'></a><div class='meta'><h2>roi_p_014</h2><div class='badges'><span class='badge change'>Change detected</span><span class='badge ok'>ok</span></div><p class='numbers'>score 0.0378 · 10.94 s</p><p class='links'><a href='roi_p_014/change_mask.png'>change mask</a> · <a href='roi_p_014/valid_mask.png'>valid mask</a></p></div></article>
+<article class='card'><a href='roi_p_015/overlay.jpg'><img src="roi_p_015/overlay.jpg" alt='Overlay for roi_p_015' loading='lazy'></a><div class='meta'><h2>roi_p_015</h2><div class='badges'><span class='badge change'>Change detected</span><span class='badge ok'>ok</span></div><p class='numbers'>score 0.0794 · 11.69 s</p><p class='links'><a href='roi_p_015/change_mask.png'>change mask</a> · <a href='roi_p_015/valid_mask.png'>valid mask</a></p></div></article>
+<article class='card'><a href='roi_p_016/overlay.jpg'><img src="roi_p_016/overlay.jpg" alt='Overlay for roi_p_016' loading='lazy'></a><div class='meta'><h2>roi_p_016</h2><div class='badges'><span class='badge clear'>No change</span><span class='badge ok'>ok</span></div><p class='numbers'>score 0.0000 · 16.08 s</p><p class='links'><a href='roi_p_016/change_mask.png'>change mask</a> · <a href='roi_p_016/valid_mask.png'>valid mask</a></p></div></article>
+</main>
+</body>
+</html>
