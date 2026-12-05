@@ -47,6 +47,14 @@ def full_change_detect(
     )
 
 
+def pixels_but_no_change_detect(
+    aligned_reference: np.ndarray, query: np.ndarray, valid_mask: np.ndarray
+) -> DetectionResult:
+    return DetectionResult(
+        change_mask=np.full(SHAPE, MASK_ON, dtype=np.uint8), has_change=False, score=0.4
+    )
+
+
 def half_valid_align(reference: np.ndarray, query: np.ndarray) -> AlignmentResult:
     valid = np.full(SHAPE, MASK_ON, dtype=np.uint8)
     valid[:, : SHAPE[1] // 2] = MASK_OFF
@@ -107,6 +115,19 @@ def test_change_outside_valid_area_is_clipped_before_saving(tmp_path: Path) -> N
     assert (change[:, : SHAPE[1] // 2] == MASK_OFF).all()
     assert (change[:, SHAPE[1] // 2 :] == MASK_ON).all()
     assert record.has_change is True
+
+
+def test_no_change_decision_saves_an_empty_change_mask(tmp_path: Path) -> None:
+    pairs = [make_pair(tmp_path, "roi_p_001")]
+    out_dir = tmp_path / "out"
+
+    (record,) = run_pipeline(
+        pairs, out_dir, always(identity_align), always(pixels_but_no_change_detect)
+    )
+
+    assert record.has_change is False
+    assert record.score == 0.0
+    assert (read_mask(out_dir / record.change_mask) == MASK_OFF).all()
 
 
 def test_unreadable_query_is_reported_without_masks(tmp_path: Path) -> None:

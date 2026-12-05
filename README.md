@@ -125,6 +125,7 @@ Uzgodniony format masek (sprawdzany przy każdym zapisie, `roi/contracts.py`):
 - rozmiar identyczny z oryginalnym `query.jpg`, współrzędne `query`;
 - PNG, jeden kanał `uint8`, wyłącznie wartości 0 i 255;
 - `change_mask` ma 0 wszędzie tam, gdzie `valid_mask` ma 0;
+- gdy `has_change` = `false`, `change_mask` jest w całości zerowa (maska zawsze zgadza się z decyzją);
 - `valid_mask` wyklucza obszar poza wyrównaną referencją, czarne brzegi i przesłonięcia.
 
 Pola wpisu w `results.json` (nazwy wspólne z `ground_truth.json` są takie same):

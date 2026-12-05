@@ -680,7 +680,7 @@ def parse_args() -> argparse.Namespace:
         "--ground-truth-json",
         type=Path,
         default=None,
-        help="Opcjonalny plik ground_truth.json z has_change / category dla par.",
+        help="Plik ground_truth.json z has_change / category (domyślnie obok inputs.json).",
     )
     parser.add_argument(
         "--results-json",
@@ -735,7 +735,7 @@ if __name__ == "__main__":
         selected_pairs,
         gt_dir=args.gt_dir,
         pred_dir=args.pred_dir,
-        ground_truth_json=args.ground_truth_json,
+        ground_truth_json=args.ground_truth_json or args.inputs.parent / "ground_truth.json",
         results_json=args.results_json,
     )
 
