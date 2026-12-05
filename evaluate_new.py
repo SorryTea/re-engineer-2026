@@ -219,7 +219,10 @@ def parse_args() -> argparse.Namespace:
         "--gt-dir",
         type=Path,
         default=None,
-        help="Opcjonalny katalog ground_truth (<gt-dir>/<id>/change_mask.png, <gt-dir>/<id>/valid_mask.png)",
+        help=(
+            "Opcjonalny katalog ground_truth "
+            "(<gt-dir>/<id>/change_mask.png, <gt-dir>/<id>/valid_mask.png)"
+        ),
     )
     parser.add_argument(
         "--pred-dir",
