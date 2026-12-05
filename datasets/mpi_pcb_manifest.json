@@ -1,0 +1,3391 @@
+{
+ "version": 1,
+ "source": {
+  "record": "8213098",
+  "file": "original_aligned.zip",
+  "size": 5451602482,
+  "checksum": "md5:c49e03b709b2cddfd6c6344017a1afea"
+ },
+ "seed": 2026,
+ "notes": {
+  "splits": "calibration: tune thresholds; validation: frozen config, run once",
+  "test": "the hackathon pairs (REalityOrIlusion/), never used for tuning"
+ },
+ "excluded": [
+  "original_aligned/test/good/0011.jpg",
+  "original_aligned/test/good/0013.jpg",
+  "original_aligned/test/good/0022.jpg",
+  "original_aligned/test/good/0023.jpg",
+  "original_aligned/test/good/0042.jpg",
+  "original_aligned/test/good/0043.jpg",
+  "original_aligned/test/good/0048.jpg",
+  "original_aligned/train/good/0149.jpg",
+  "original_aligned/train/good/0163.jpg",
+  "original_aligned/train/good/0759.jpg",
+  "original_aligned/train/good/1463.jpg"
+ ],
+ "pairs": [
+  {
+   "id": "mpi_cal_0000",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0257.jpg",
+   "query": "original_aligned/train/good/1412.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 1374203059
+  },
+  {
+   "id": "mpi_cal_0001",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0083.jpg",
+   "query": "original_aligned/train/good/0588.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 762179171
+  },
+  {
+   "id": "mpi_cal_0002",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1165.jpg",
+   "query": "original_aligned/train/good/1509.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 380863079
+  },
+  {
+   "id": "mpi_cal_0003",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0461.jpg",
+   "query": "original_aligned/train/good/0113.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 2076535513
+  },
+  {
+   "id": "mpi_cal_0004",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0437.jpg",
+   "query": "original_aligned/train/good/1033.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 1616479869
+  },
+  {
+   "id": "mpi_cal_0005",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1046.jpg",
+   "query": "original_aligned/train/good/1368.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 962889889
+  },
+  {
+   "id": "mpi_cal_0006",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0431.jpg",
+   "query": "original_aligned/train/good/0226.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 486046538
+  },
+  {
+   "id": "mpi_cal_0007",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0677.jpg",
+   "query": "original_aligned/train/good/0105.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 1424169538
+  },
+  {
+   "id": "mpi_cal_0008",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0745.jpg",
+   "query": "original_aligned/train/good/0707.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 784219798
+  },
+  {
+   "id": "mpi_cal_0009",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0959.jpg",
+   "query": "original_aligned/train/good/0765.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 934827884
+  },
+  {
+   "id": "mpi_cal_0010",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1620.jpg",
+   "query": "original_aligned/train/good/0311.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 1878240860
+  },
+  {
+   "id": "mpi_cal_0011",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0981.jpg",
+   "query": "original_aligned/train/good/0856.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 741097849
+  },
+  {
+   "id": "mpi_cal_0012",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1315.jpg",
+   "query": "original_aligned/train/good/0908.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 929350906
+  },
+  {
+   "id": "mpi_cal_0013",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0502.jpg",
+   "query": "original_aligned/test/good/0006.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 1494637602
+  },
+  {
+   "id": "mpi_cal_0014",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0396.jpg",
+   "query": "original_aligned/train/good/0081.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 1505044350
+  },
+  {
+   "id": "mpi_cal_0015",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0795.jpg",
+   "query": "original_aligned/train/good/0875.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 1245601618
+  },
+  {
+   "id": "mpi_cal_0016",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0223.jpg",
+   "query": "original_aligned/train/good/1209.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 1177858412
+  },
+  {
+   "id": "mpi_cal_0017",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0591.jpg",
+   "query": "original_aligned/train/good/0010.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 902358154
+  },
+  {
+   "id": "mpi_cal_0018",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0753.jpg",
+   "query": "original_aligned/train/good/1419.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 1450924183
+  },
+  {
+   "id": "mpi_cal_0019",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1562.jpg",
+   "query": "original_aligned/train/good/0657.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 3870524
+  },
+  {
+   "id": "mpi_cal_0020",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1448.jpg",
+   "query": "original_aligned/train/good/0842.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 701249325
+  },
+  {
+   "id": "mpi_cal_0021",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0107.jpg",
+   "query": "original_aligned/train/good/0469.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 1942837202
+  },
+  {
+   "id": "mpi_cal_0022",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0052.jpg",
+   "query": "original_aligned/train/good/0557.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 769295684
+  },
+  {
+   "id": "mpi_cal_0023",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0493.jpg",
+   "query": "original_aligned/train/good/1217.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 1217730083
+  },
+  {
+   "id": "mpi_cal_0024",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0280.jpg",
+   "query": "original_aligned/train/good/1281.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 2058286628
+  },
+  {
+   "id": "mpi_cal_0025",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1005.jpg",
+   "query": "original_aligned/train/good/1610.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 344186465
+  },
+  {
+   "id": "mpi_cal_0026",
+   "split": "calibration",
+   "reference": "original_aligned/test/good/0049.jpg",
+   "query": "original_aligned/train/good/0417.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 639326189
+  },
+  {
+   "id": "mpi_cal_0027",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1093.jpg",
+   "query": "original_aligned/train/good/0120.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 1046604215
+  },
+  {
+   "id": "mpi_cal_0028",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0568.jpg",
+   "query": "original_aligned/test/good/0024.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 1297758184
+  },
+  {
+   "id": "mpi_cal_0029",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0972.jpg",
+   "query": "original_aligned/train/good/0898.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 1211232024
+  },
+  {
+   "id": "mpi_cal_0030",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1532.jpg",
+   "query": "original_aligned/train/good/0469.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 404279175
+  },
+  {
+   "id": "mpi_cal_0031",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0371.jpg",
+   "query": "original_aligned/train/good/1302.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 1372298427
+  },
+  {
+   "id": "mpi_cal_0032",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0068.jpg",
+   "query": "original_aligned/train/good/0884.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 1969807936
+  },
+  {
+   "id": "mpi_cal_0033",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1271.jpg",
+   "query": "original_aligned/train/good/0967.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 1748573660
+  },
+  {
+   "id": "mpi_cal_0034",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0993.jpg",
+   "query": "original_aligned/train/good/1302.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 865078301
+  },
+  {
+   "id": "mpi_cal_0035",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0066.jpg",
+   "query": "original_aligned/train/good/0528.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 1303123960
+  },
+  {
+   "id": "mpi_cal_0036",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0569.jpg",
+   "query": "original_aligned/train/good/1019.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 690067446
+  },
+  {
+   "id": "mpi_cal_0037",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0970.jpg",
+   "query": "original_aligned/train/good/0533.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 1435792080
+  },
+  {
+   "id": "mpi_cal_0038",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0433.jpg",
+   "query": "original_aligned/train/good/0754.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 70262182
+  },
+  {
+   "id": "mpi_cal_0039",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0897.jpg",
+   "query": "original_aligned/train/good/1543.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 497568141
+  },
+  {
+   "id": "mpi_cal_0040",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1657.jpg",
+   "query": "original_aligned/train/good/1072.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 1892332910
+  },
+  {
+   "id": "mpi_cal_0041",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1284.jpg",
+   "query": "original_aligned/train/good/0501.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 673594198
+  },
+  {
+   "id": "mpi_cal_0042",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1081.jpg",
+   "query": "original_aligned/train/good/0718.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 1760194810
+  },
+  {
+   "id": "mpi_cal_0043",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0901.jpg",
+   "query": "original_aligned/train/good/0530.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 2058320371
+  },
+  {
+   "id": "mpi_cal_0044",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1236.jpg",
+   "query": "original_aligned/train/good/0861.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 1910183177
+  },
+  {
+   "id": "mpi_cal_0045",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0727.jpg",
+   "query": "original_aligned/train/good/1059.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 1540592969
+  },
+  {
+   "id": "mpi_cal_0046",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1527.jpg",
+   "query": "original_aligned/train/good/0543.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 1479175367
+  },
+  {
+   "id": "mpi_cal_0047",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0647.jpg",
+   "query": "original_aligned/train/good/0851.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 218368500
+  },
+  {
+   "id": "mpi_cal_0048",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1620.jpg",
+   "query": "original_aligned/train/good/0591.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 464980679
+  },
+  {
+   "id": "mpi_cal_0049",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1068.jpg",
+   "query": "original_aligned/train/good/0585.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 216854599
+  },
+  {
+   "id": "mpi_cal_0050",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1526.jpg",
+   "query": "original_aligned/train/good/0052.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 684579307
+  },
+  {
+   "id": "mpi_cal_0051",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0432.jpg",
+   "query": "original_aligned/train/good/0361.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 1434475964
+  },
+  {
+   "id": "mpi_cal_0052",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1306.jpg",
+   "query": "original_aligned/train/good/0366.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 908269715
+  },
+  {
+   "id": "mpi_cal_0053",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1084.jpg",
+   "query": "original_aligned/train/good/1260.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 1190312688
+  },
+  {
+   "id": "mpi_cal_0054",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0363.jpg",
+   "query": "original_aligned/train/good/0225.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 1677970478
+  },
+  {
+   "id": "mpi_cal_0055",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0014.jpg",
+   "query": "original_aligned/train/good/0026.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 2073114721
+  },
+  {
+   "id": "mpi_cal_0056",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0925.jpg",
+   "query": "original_aligned/train/good/0152.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 1000324793
+  },
+  {
+   "id": "mpi_cal_0057",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0529.jpg",
+   "query": "original_aligned/train/good/0253.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 1218837076
+  },
+  {
+   "id": "mpi_cal_0058",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0007.jpg",
+   "query": "original_aligned/train/good/1561.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 158690399
+  },
+  {
+   "id": "mpi_cal_0059",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0243.jpg",
+   "query": "original_aligned/train/good/0444.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 1742538825
+  },
+  {
+   "id": "mpi_cal_0060",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1186.jpg",
+   "query": "original_aligned/train/good/0763.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 1543596654
+  },
+  {
+   "id": "mpi_cal_0061",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0180.jpg",
+   "query": "original_aligned/train/good/1649.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 591590626
+  },
+  {
+   "id": "mpi_cal_0062",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0764.jpg",
+   "query": "original_aligned/train/good/1221.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 171002700
+  },
+  {
+   "id": "mpi_cal_0063",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0641.jpg",
+   "query": "original_aligned/train/good/0504.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 346752128
+  },
+  {
+   "id": "mpi_cal_0064",
+   "split": "calibration",
+   "reference": "original_aligned/test/good/0012.jpg",
+   "query": "original_aligned/train/good/0740.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 1239269504
+  },
+  {
+   "id": "mpi_cal_0065",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0805.jpg",
+   "query": "original_aligned/test/good/0051.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 1943796343
+  },
+  {
+   "id": "mpi_cal_0066",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1416.jpg",
+   "query": "original_aligned/train/good/0445.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 764980149
+  },
+  {
+   "id": "mpi_cal_0067",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1061.jpg",
+   "query": "original_aligned/train/good/1196.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 443289330
+  },
+  {
+   "id": "mpi_cal_0068",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0740.jpg",
+   "query": "original_aligned/train/good/1278.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 1654080952
+  },
+  {
+   "id": "mpi_cal_0069",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0645.jpg",
+   "query": "original_aligned/train/good/0314.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 1922824704
+  },
+  {
+   "id": "mpi_cal_0070",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0626.jpg",
+   "query": "original_aligned/test/defect/IMG_0036.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0036.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 934659417
+  },
+  {
+   "id": "mpi_cal_0071",
+   "split": "calibration",
+   "reference": "original_aligned/test/good/0016.jpg",
+   "query": "original_aligned/test/defect/IMG_0008.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0008.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 2031912461
+  },
+  {
+   "id": "mpi_cal_0072",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0431.jpg",
+   "query": "original_aligned/test/defect/IMG_0025.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0025.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 1041347542
+  },
+  {
+   "id": "mpi_cal_0073",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0565.jpg",
+   "query": "original_aligned/test/defect/IMG_0020.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0020.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 53523028
+  },
+  {
+   "id": "mpi_cal_0074",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0495.jpg",
+   "query": "original_aligned/test/defect/IMG_0009.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0009.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 163971095
+  },
+  {
+   "id": "mpi_cal_0075",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0349.jpg",
+   "query": "original_aligned/test/defect/IMG_0035.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0035.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 504313083
+  },
+  {
+   "id": "mpi_cal_0076",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0001.jpg",
+   "query": "original_aligned/test/defect/IMG_0033.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0033.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 348383174
+  },
+  {
+   "id": "mpi_cal_0077",
+   "split": "calibration",
+   "reference": "original_aligned/test/good/0014.jpg",
+   "query": "original_aligned/test/defect/IMG_0012.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0012.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 1966931328
+  },
+  {
+   "id": "mpi_cal_0078",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1470.jpg",
+   "query": "original_aligned/test/defect/IMG_0046.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0046.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 1588924659
+  },
+  {
+   "id": "mpi_cal_0079",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0038.jpg",
+   "query": "original_aligned/test/defect/IMG_0016.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0016.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 2005390043
+  },
+  {
+   "id": "mpi_cal_0080",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0635.jpg",
+   "query": "original_aligned/test/defect/IMG_0006.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0006.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 1199274487
+  },
+  {
+   "id": "mpi_cal_0081",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1423.jpg",
+   "query": "original_aligned/test/defect/IMG_0031.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0031.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 1086185101
+  },
+  {
+   "id": "mpi_cal_0082",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0688.jpg",
+   "query": "original_aligned/test/defect/IMG_0014.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0014.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 1686706674
+  },
+  {
+   "id": "mpi_cal_0083",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1341.jpg",
+   "query": "original_aligned/test/defect/IMG_0037.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0037.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 430635661
+  },
+  {
+   "id": "mpi_cal_0084",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0301.jpg",
+   "query": "original_aligned/test/defect/IMG_0021.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0021.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 35346420
+  },
+  {
+   "id": "mpi_cal_0085",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0059.jpg",
+   "query": "original_aligned/test/defect/IMG_0029.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0029.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 1164893670
+  },
+  {
+   "id": "mpi_cal_0086",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0049.jpg",
+   "query": "original_aligned/test/defect/IMG_0015.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0015.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 2013821959
+  },
+  {
+   "id": "mpi_cal_0087",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1279.jpg",
+   "query": "original_aligned/test/defect/IMG_0052.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0052.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 1583351344
+  },
+  {
+   "id": "mpi_cal_0088",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0908.jpg",
+   "query": "original_aligned/test/defect/IMG_0050.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0050.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 1270063237
+  },
+  {
+   "id": "mpi_cal_0089",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0990.jpg",
+   "query": "original_aligned/test/defect/IMG_0005.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0005.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 232893147
+  },
+  {
+   "id": "mpi_cal_0090",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1547.jpg",
+   "query": "original_aligned/test/defect/IMG_0013.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0013.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 883192783
+  },
+  {
+   "id": "mpi_cal_0091",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1502.jpg",
+   "query": "original_aligned/test/defect/IMG_0041.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0041.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 366639403
+  },
+  {
+   "id": "mpi_cal_0092",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1155.jpg",
+   "query": "original_aligned/test/defect/IMG_0048.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0048.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 1497792391
+  },
+  {
+   "id": "mpi_cal_0093",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1650.jpg",
+   "query": "original_aligned/test/defect/IMG_0040.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0040.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 1889071039
+  },
+  {
+   "id": "mpi_cal_0094",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0432.jpg",
+   "query": "original_aligned/test/defect/IMG_0017.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0017.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 2112194693
+  },
+  {
+   "id": "mpi_cal_0095",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1163.jpg",
+   "query": "original_aligned/test/defect/IMG_0022.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0022.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 1663159025
+  },
+  {
+   "id": "mpi_cal_0096",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0763.jpg",
+   "query": "original_aligned/test/defect/IMG_0039.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0039.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 758610754
+  },
+  {
+   "id": "mpi_cal_0097",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0366.jpg",
+   "query": "original_aligned/test/defect/IMG_0002.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0002.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 924936247
+  },
+  {
+   "id": "mpi_cal_0098",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1333.jpg",
+   "query": "original_aligned/test/defect/IMG_0045.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0045.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 1067347939
+  },
+  {
+   "id": "mpi_cal_0099",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0383.jpg",
+   "query": "original_aligned/test/defect/IMG_0030.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0030.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 272464302
+  },
+  {
+   "id": "mpi_cal_0100",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0942.jpg",
+   "query": "original_aligned/test/defect/IMG_0023.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0023.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 1519726713
+  },
+  {
+   "id": "mpi_cal_0101",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0761.jpg",
+   "query": "original_aligned/test/defect/IMG_0018.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0018.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 720903997
+  },
+  {
+   "id": "mpi_cal_0102",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1209.jpg",
+   "query": "original_aligned/test/defect/IMG_0034.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0034.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 1145374203
+  },
+  {
+   "id": "mpi_cal_0103",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0440.jpg",
+   "query": "original_aligned/test/defect/IMG_0053.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0053.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 687452395
+  },
+  {
+   "id": "mpi_cal_0104",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0919.jpg",
+   "query": "original_aligned/test/defect/IMG_0010.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0010.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 841454900
+  },
+  {
+   "id": "mpi_cal_0105",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0072.jpg",
+   "query": "original_aligned/test/defect/IMG_0026.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0026.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 108359767
+  },
+  {
+   "id": "mpi_cal_0106",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1428.jpg",
+   "query": "original_aligned/test/defect/IMG_0049.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0049.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 1807956999
+  },
+  {
+   "id": "mpi_cal_0107",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0786.jpg",
+   "query": "original_aligned/test/defect/IMG_0019.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0019.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 1900775800
+  },
+  {
+   "id": "mpi_cal_0108",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0288.jpg",
+   "query": "original_aligned/test/defect/IMG_0007.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0007.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 414829364
+  },
+  {
+   "id": "mpi_cal_0109",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1302.jpg",
+   "query": "original_aligned/test/defect/IMG_0047.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0047.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 1129100301
+  },
+  {
+   "id": "mpi_cal_0110",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0167.jpg",
+   "query": "original_aligned/test/defect/IMG_0044.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0044.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 183300961
+  },
+  {
+   "id": "mpi_cal_0111",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1225.jpg",
+   "query": "original_aligned/test/defect/IMG_0004.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0004.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 1775353980
+  },
+  {
+   "id": "mpi_cal_0112",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1608.jpg",
+   "query": "original_aligned/test/defect/IMG_0036.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0036.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 1517379050
+  },
+  {
+   "id": "mpi_cal_0113",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0125.jpg",
+   "query": "original_aligned/test/defect/IMG_0008.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0008.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 1605573708
+  },
+  {
+   "id": "mpi_cal_0114",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1198.jpg",
+   "query": "original_aligned/test/defect/IMG_0025.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0025.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 1017985035
+  },
+  {
+   "id": "mpi_cal_0115",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0625.jpg",
+   "query": "original_aligned/test/defect/IMG_0020.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0020.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 1753729787
+  },
+  {
+   "id": "mpi_cal_0116",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1327.jpg",
+   "query": "original_aligned/test/defect/IMG_0009.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0009.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 1893588977
+  },
+  {
+   "id": "mpi_cal_0117",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0894.jpg",
+   "query": "original_aligned/test/defect/IMG_0035.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0035.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 1465399773
+  },
+  {
+   "id": "mpi_cal_0118",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1372.jpg",
+   "query": "original_aligned/test/defect/IMG_0033.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0033.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 862611902
+  },
+  {
+   "id": "mpi_cal_0119",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1645.jpg",
+   "query": "original_aligned/test/defect/IMG_0012.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0012.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 999335202
+  },
+  {
+   "id": "mpi_cal_0120",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1569.jpg",
+   "query": "original_aligned/test/defect/IMG_0046.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0046.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 2011545645
+  },
+  {
+   "id": "mpi_cal_0121",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0688.jpg",
+   "query": "original_aligned/test/defect/IMG_0016.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0016.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 1950674204
+  },
+  {
+   "id": "mpi_cal_0122",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0170.jpg",
+   "query": "original_aligned/test/defect/IMG_0006.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0006.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 1392286880
+  },
+  {
+   "id": "mpi_cal_0123",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1290.jpg",
+   "query": "original_aligned/test/defect/IMG_0031.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0031.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 1135501665
+  },
+  {
+   "id": "mpi_cal_0124",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0919.jpg",
+   "query": "original_aligned/test/defect/IMG_0014.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0014.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 432569582
+  },
+  {
+   "id": "mpi_cal_0125",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1004.jpg",
+   "query": "original_aligned/test/defect/IMG_0037.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0037.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 1681768166
+  },
+  {
+   "id": "mpi_cal_0126",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1306.jpg",
+   "query": "original_aligned/test/defect/IMG_0021.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0021.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 1563791088
+  },
+  {
+   "id": "mpi_cal_0127",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1060.jpg",
+   "query": "original_aligned/test/defect/IMG_0029.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0029.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 885304666
+  },
+  {
+   "id": "mpi_cal_0128",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0361.jpg",
+   "query": "original_aligned/test/defect/IMG_0015.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0015.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 1418139513
+  },
+  {
+   "id": "mpi_cal_0129",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0541.jpg",
+   "query": "original_aligned/test/defect/IMG_0052.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0052.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 1004378283
+  },
+  {
+   "id": "mpi_cal_0130",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0492.jpg",
+   "query": "original_aligned/test/defect/IMG_0050.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0050.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 1107617160
+  },
+  {
+   "id": "mpi_cal_0131",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0376.jpg",
+   "query": "original_aligned/test/defect/IMG_0005.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0005.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 358443708
+  },
+  {
+   "id": "mpi_cal_0132",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1383.jpg",
+   "query": "original_aligned/test/defect/IMG_0013.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0013.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 1680438953
+  },
+  {
+   "id": "mpi_cal_0133",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0921.jpg",
+   "query": "original_aligned/test/defect/IMG_0041.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0041.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 817536802
+  },
+  {
+   "id": "mpi_cal_0134",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0682.jpg",
+   "query": "original_aligned/test/defect/IMG_0048.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0048.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 201188064
+  },
+  {
+   "id": "mpi_cal_0135",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0743.jpg",
+   "query": "original_aligned/test/defect/IMG_0040.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0040.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 455712082
+  },
+  {
+   "id": "mpi_cal_0136",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0502.jpg",
+   "query": "original_aligned/test/defect/IMG_0017.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0017.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 200797140
+  },
+  {
+   "id": "mpi_cal_0137",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0616.jpg",
+   "query": "original_aligned/test/defect/IMG_0022.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0022.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 1043533125
+  },
+  {
+   "id": "mpi_cal_0138",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/1534.jpg",
+   "query": "original_aligned/test/defect/IMG_0039.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0039.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 310559861
+  },
+  {
+   "id": "mpi_cal_0139",
+   "split": "calibration",
+   "reference": "original_aligned/train/good/0327.jpg",
+   "query": "original_aligned/test/defect/IMG_0002.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0002.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 772119411
+  },
+  {
+   "id": "mpi_val_0000",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1130.jpg",
+   "query": "original_aligned/train/good/1461.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 64829244
+  },
+  {
+   "id": "mpi_val_0001",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0807.jpg",
+   "query": "original_aligned/train/good/1622.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 104163979
+  },
+  {
+   "id": "mpi_val_0002",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0750.jpg",
+   "query": "original_aligned/train/good/0490.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 533967941
+  },
+  {
+   "id": "mpi_val_0003",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0940.jpg",
+   "query": "original_aligned/train/good/1040.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 331050716
+  },
+  {
+   "id": "mpi_val_0004",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0618.jpg",
+   "query": "original_aligned/train/good/0025.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 1286022008
+  },
+  {
+   "id": "mpi_val_0005",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1108.jpg",
+   "query": "original_aligned/train/good/0074.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 1464448637
+  },
+  {
+   "id": "mpi_val_0006",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0681.jpg",
+   "query": "original_aligned/train/good/1443.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 1327425677
+  },
+  {
+   "id": "mpi_val_0007",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1513.jpg",
+   "query": "original_aligned/train/good/0342.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 545380414
+  },
+  {
+   "id": "mpi_val_0008",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1574.jpg",
+   "query": "original_aligned/train/good/0019.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 117534235
+  },
+  {
+   "id": "mpi_val_0009",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0390.jpg",
+   "query": "original_aligned/train/good/0509.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 1546713234
+  },
+  {
+   "id": "mpi_val_0010",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0555.jpg",
+   "query": "original_aligned/train/good/1252.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 459945535
+  },
+  {
+   "id": "mpi_val_0011",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1560.jpg",
+   "query": "original_aligned/train/good/0179.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 1480289052
+  },
+  {
+   "id": "mpi_val_0012",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0633.jpg",
+   "query": "original_aligned/test/good/0047.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 1634478092
+  },
+  {
+   "id": "mpi_val_0013",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0118.jpg",
+   "query": "original_aligned/train/good/1626.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 1225648776
+  },
+  {
+   "id": "mpi_val_0014",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0151.jpg",
+   "query": "original_aligned/train/good/0771.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 1316958695
+  },
+  {
+   "id": "mpi_val_0015",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1522.jpg",
+   "query": "original_aligned/train/good/0478.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 498313951
+  },
+  {
+   "id": "mpi_val_0016",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0058.jpg",
+   "query": "original_aligned/train/good/1224.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 2000379873
+  },
+  {
+   "id": "mpi_val_0017",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1146.jpg",
+   "query": "original_aligned/train/good/1054.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 160175273
+  },
+  {
+   "id": "mpi_val_0018",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1592.jpg",
+   "query": "original_aligned/test/good/0045.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 268434508
+  },
+  {
+   "id": "mpi_val_0019",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1355.jpg",
+   "query": "original_aligned/train/good/1549.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 647533755
+  },
+  {
+   "id": "mpi_val_0020",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0714.jpg",
+   "query": "original_aligned/train/good/0357.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 1503380407
+  },
+  {
+   "id": "mpi_val_0021",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1402.jpg",
+   "query": "original_aligned/train/good/1073.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 1065021202
+  },
+  {
+   "id": "mpi_val_0022",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0302.jpg",
+   "query": "original_aligned/train/good/1487.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 1621378612
+  },
+  {
+   "id": "mpi_val_0023",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1063.jpg",
+   "query": "original_aligned/train/good/1679.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 1291505640
+  },
+  {
+   "id": "mpi_val_0024",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0448.jpg",
+   "query": "original_aligned/train/good/0136.jpg",
+   "mask": null,
+   "scenario": "apparent",
+   "seed": 445646714
+  },
+  {
+   "id": "mpi_val_0025",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0540.jpg",
+   "query": "original_aligned/train/good/0534.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 276129614
+  },
+  {
+   "id": "mpi_val_0026",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1679.jpg",
+   "query": "original_aligned/train/good/1243.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 477927107
+  },
+  {
+   "id": "mpi_val_0027",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1457.jpg",
+   "query": "original_aligned/train/good/1207.jpg",
+   "mask": null,
+   "scenario": "occluded",
+   "seed": 1223983968
+  },
+  {
+   "id": "mpi_val_0028",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0895.jpg",
+   "query": "original_aligned/train/good/0018.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 495807507
+  },
+  {
+   "id": "mpi_val_0029",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0723.jpg",
+   "query": "original_aligned/train/good/0550.jpg",
+   "mask": null,
+   "scenario": "mild",
+   "seed": 1468916372
+  },
+  {
+   "id": "mpi_val_0030",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0213.jpg",
+   "query": "original_aligned/test/defect/IMG_0024.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0024.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 1777306050
+  },
+  {
+   "id": "mpi_val_0031",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1492.jpg",
+   "query": "original_aligned/test/defect/IMG_0054.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0054.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 555831211
+  },
+  {
+   "id": "mpi_val_0032",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0135.jpg",
+   "query": "original_aligned/test/defect/IMG_0032.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0032.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 495010803
+  },
+  {
+   "id": "mpi_val_0033",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0168.jpg",
+   "query": "original_aligned/test/defect/IMG_0056.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0056.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 381571597
+  },
+  {
+   "id": "mpi_val_0034",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1404.jpg",
+   "query": "original_aligned/test/defect/IMG_0051.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0051.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 161478800
+  },
+  {
+   "id": "mpi_val_0035",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1630.jpg",
+   "query": "original_aligned/test/defect/IMG_0042.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0042.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 27910010
+  },
+  {
+   "id": "mpi_val_0036",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1110.jpg",
+   "query": "original_aligned/test/defect/IMG_0055.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0055.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 1799795942
+  },
+  {
+   "id": "mpi_val_0037",
+   "split": "validation",
+   "reference": "original_aligned/test/good/0046.jpg",
+   "query": "original_aligned/test/defect/IMG_0001.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0001.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 1282266412
+  },
+  {
+   "id": "mpi_val_0038",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0319.jpg",
+   "query": "original_aligned/test/defect/IMG_0003.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0003.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 1626797385
+  },
+  {
+   "id": "mpi_val_0039",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1671.jpg",
+   "query": "original_aligned/test/defect/IMG_0043.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0043.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 1771702931
+  },
+  {
+   "id": "mpi_val_0040",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1080.jpg",
+   "query": "original_aligned/test/defect/IMG_0038.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0038.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 1251682201
+  },
+  {
+   "id": "mpi_val_0041",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0582.jpg",
+   "query": "original_aligned/test/defect/IMG_0028.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0028.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 230700631
+  },
+  {
+   "id": "mpi_val_0042",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0775.jpg",
+   "query": "original_aligned/test/defect/IMG_0027.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0027.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 1870904020
+  },
+  {
+   "id": "mpi_val_0043",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1023.jpg",
+   "query": "original_aligned/test/defect/IMG_0024.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0024.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 1919916244
+  },
+  {
+   "id": "mpi_val_0044",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0496.jpg",
+   "query": "original_aligned/test/defect/IMG_0054.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0054.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 122958598
+  },
+  {
+   "id": "mpi_val_0045",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0582.jpg",
+   "query": "original_aligned/test/defect/IMG_0032.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0032.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 826030820
+  },
+  {
+   "id": "mpi_val_0046",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1014.jpg",
+   "query": "original_aligned/test/defect/IMG_0056.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0056.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 922905349
+  },
+  {
+   "id": "mpi_val_0047",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0341.jpg",
+   "query": "original_aligned/test/defect/IMG_0051.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0051.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 888671439
+  },
+  {
+   "id": "mpi_val_0048",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0191.jpg",
+   "query": "original_aligned/test/defect/IMG_0042.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0042.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 2144848578
+  },
+  {
+   "id": "mpi_val_0049",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1189.jpg",
+   "query": "original_aligned/test/defect/IMG_0055.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0055.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 1168047833
+  },
+  {
+   "id": "mpi_val_0050",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1188.jpg",
+   "query": "original_aligned/test/defect/IMG_0001.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0001.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 1064560114
+  },
+  {
+   "id": "mpi_val_0051",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1570.jpg",
+   "query": "original_aligned/test/defect/IMG_0003.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0003.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 1174043088
+  },
+  {
+   "id": "mpi_val_0052",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0748.jpg",
+   "query": "original_aligned/test/defect/IMG_0043.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0043.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 1537889328
+  },
+  {
+   "id": "mpi_val_0053",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1117.jpg",
+   "query": "original_aligned/test/defect/IMG_0038.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0038.JPG_mask2.jpg",
+   "scenario": "apparent",
+   "seed": 1989807630
+  },
+  {
+   "id": "mpi_val_0054",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0413.jpg",
+   "query": "original_aligned/test/defect/IMG_0028.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0028.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 757012224
+  },
+  {
+   "id": "mpi_val_0055",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0758.jpg",
+   "query": "original_aligned/test/defect/IMG_0027.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0027.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 2028549785
+  },
+  {
+   "id": "mpi_val_0056",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0479.jpg",
+   "query": "original_aligned/test/defect/IMG_0024.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0024.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 607641506
+  },
+  {
+   "id": "mpi_val_0057",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0100.jpg",
+   "query": "original_aligned/test/defect/IMG_0054.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0054.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 1568283882
+  },
+  {
+   "id": "mpi_val_0058",
+   "split": "validation",
+   "reference": "original_aligned/train/good/1349.jpg",
+   "query": "original_aligned/test/defect/IMG_0032.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0032.JPG_mask2.jpg",
+   "scenario": "occluded",
+   "seed": 359662726
+  },
+  {
+   "id": "mpi_val_0059",
+   "split": "validation",
+   "reference": "original_aligned/train/good/0210.jpg",
+   "query": "original_aligned/test/defect/IMG_0056.JPG.jpg",
+   "mask": "original_aligned/ground_truth/defect/IMG_0056.JPG_mask2.jpg",
+   "scenario": "mild",
+   "seed": 1618166954
+  }
+ ],
+ "members": {
+  "original_aligned/ground_truth/defect/IMG_0001.JPG_mask2.jpg": {
+   "crc32": 3872292790,
+   "compressed_size": 23676
+  },
+  "original_aligned/ground_truth/defect/IMG_0002.JPG_mask2.jpg": {
+   "crc32": 3951861238,
+   "compressed_size": 25018
+  },
+  "original_aligned/ground_truth/defect/IMG_0003.JPG_mask2.jpg": {
+   "crc32": 3178331089,
+   "compressed_size": 23787
+  },
+  "original_aligned/ground_truth/defect/IMG_0004.JPG_mask2.jpg": {
+   "crc32": 4237629907,
+   "compressed_size": 23987
+  },
+  "original_aligned/ground_truth/defect/IMG_0005.JPG_mask2.jpg": {
+   "crc32": 3770100126,
+   "compressed_size": 23428
+  },
+  "original_aligned/ground_truth/defect/IMG_0006.JPG_mask2.jpg": {
+   "crc32": 28244318,
+   "compressed_size": 24299
+  },
+  "original_aligned/ground_truth/defect/IMG_0007.JPG_mask2.jpg": {
+   "crc32": 176528158,
+   "compressed_size": 24669
+  },
+  "original_aligned/ground_truth/defect/IMG_0008.JPG_mask2.jpg": {
+   "crc32": 1689790548,
+   "compressed_size": 22160
+  },
+  "original_aligned/ground_truth/defect/IMG_0009.JPG_mask2.jpg": {
+   "crc32": 4223873304,
+   "compressed_size": 23439
+  },
+  "original_aligned/ground_truth/defect/IMG_0010.JPG_mask2.jpg": {
+   "crc32": 597292194,
+   "compressed_size": 24427
+  },
+  "original_aligned/ground_truth/defect/IMG_0012.JPG_mask2.jpg": {
+   "crc32": 1067149327,
+   "compressed_size": 23831
+  },
+  "original_aligned/ground_truth/defect/IMG_0013.JPG_mask2.jpg": {
+   "crc32": 2685200008,
+   "compressed_size": 24806
+  },
+  "original_aligned/ground_truth/defect/IMG_0014.JPG_mask2.jpg": {
+   "crc32": 1947480899,
+   "compressed_size": 23388
+  },
+  "original_aligned/ground_truth/defect/IMG_0015.JPG_mask2.jpg": {
+   "crc32": 2658454609,
+   "compressed_size": 23348
+  },
+  "original_aligned/ground_truth/defect/IMG_0016.JPG_mask2.jpg": {
+   "crc32": 3146111286,
+   "compressed_size": 23376
+  },
+  "original_aligned/ground_truth/defect/IMG_0017.JPG_mask2.jpg": {
+   "crc32": 4206013462,
+   "compressed_size": 22893
+  },
+  "original_aligned/ground_truth/defect/IMG_0018.JPG_mask2.jpg": {
+   "crc32": 2203505778,
+   "compressed_size": 24569
+  },
+  "original_aligned/ground_truth/defect/IMG_0019.JPG_mask2.jpg": {
+   "crc32": 3454153679,
+   "compressed_size": 23255
+  },
+  "original_aligned/ground_truth/defect/IMG_0020.JPG_mask2.jpg": {
+   "crc32": 2389569804,
+   "compressed_size": 22743
+  },
+  "original_aligned/ground_truth/defect/IMG_0021.JPG_mask2.jpg": {
+   "crc32": 277906755,
+   "compressed_size": 22650
+  },
+  "original_aligned/ground_truth/defect/IMG_0022.JPG_mask2.jpg": {
+   "crc32": 2182647112,
+   "compressed_size": 21393
+  },
+  "original_aligned/ground_truth/defect/IMG_0023.JPG_mask2.jpg": {
+   "crc32": 3638822454,
+   "compressed_size": 19837
+  },
+  "original_aligned/ground_truth/defect/IMG_0024.JPG_mask2.jpg": {
+   "crc32": 153098939,
+   "compressed_size": 20738
+  },
+  "original_aligned/ground_truth/defect/IMG_0025.JPG_mask2.jpg": {
+   "crc32": 658434006,
+   "compressed_size": 21093
+  },
+  "original_aligned/ground_truth/defect/IMG_0026.JPG_mask2.jpg": {
+   "crc32": 2951179843,
+   "compressed_size": 23906
+  },
+  "original_aligned/ground_truth/defect/IMG_0027.JPG_mask2.jpg": {
+   "crc32": 3240054986,
+   "compressed_size": 22957
+  },
+  "original_aligned/ground_truth/defect/IMG_0028.JPG_mask2.jpg": {
+   "crc32": 3138200107,
+   "compressed_size": 22856
+  },
+  "original_aligned/ground_truth/defect/IMG_0029.JPG_mask2.jpg": {
+   "crc32": 1322488967,
+   "compressed_size": 23551
+  },
+  "original_aligned/ground_truth/defect/IMG_0030.JPG_mask2.jpg": {
+   "crc32": 2335921417,
+   "compressed_size": 21953
+  },
+  "original_aligned/ground_truth/defect/IMG_0031.JPG_mask2.jpg": {
+   "crc32": 770081122,
+   "compressed_size": 21578
+  },
+  "original_aligned/ground_truth/defect/IMG_0032.JPG_mask2.jpg": {
+   "crc32": 1088367315,
+   "compressed_size": 22340
+  },
+  "original_aligned/ground_truth/defect/IMG_0033.JPG_mask2.jpg": {
+   "crc32": 2269947558,
+   "compressed_size": 23367
+  },
+  "original_aligned/ground_truth/defect/IMG_0034.JPG_mask2.jpg": {
+   "crc32": 1191435502,
+   "compressed_size": 22809
+  },
+  "original_aligned/ground_truth/defect/IMG_0035.JPG_mask2.jpg": {
+   "crc32": 2104212142,
+   "compressed_size": 23395
+  },
+  "original_aligned/ground_truth/defect/IMG_0036.JPG_mask2.jpg": {
+   "crc32": 185187315,
+   "compressed_size": 23147
+  },
+  "original_aligned/ground_truth/defect/IMG_0037.JPG_mask2.jpg": {
+   "crc32": 3757874191,
+   "compressed_size": 23756
+  },
+  "original_aligned/ground_truth/defect/IMG_0038.JPG_mask2.jpg": {
+   "crc32": 3292604476,
+   "compressed_size": 24316
+  },
+  "original_aligned/ground_truth/defect/IMG_0039.JPG_mask2.jpg": {
+   "crc32": 349011065,
+   "compressed_size": 24537
+  },
+  "original_aligned/ground_truth/defect/IMG_0040.JPG_mask2.jpg": {
+   "crc32": 1546853912,
+   "compressed_size": 23561
+  },
+  "original_aligned/ground_truth/defect/IMG_0041.JPG_mask2.jpg": {
+   "crc32": 3806507793,
+   "compressed_size": 24232
+  },
+  "original_aligned/ground_truth/defect/IMG_0042.JPG_mask2.jpg": {
+   "crc32": 4238917408,
+   "compressed_size": 24827
+  },
+  "original_aligned/ground_truth/defect/IMG_0043.JPG_mask2.jpg": {
+   "crc32": 1302646769,
+   "compressed_size": 23888
+  },
+  "original_aligned/ground_truth/defect/IMG_0044.JPG_mask2.jpg": {
+   "crc32": 3707678223,
+   "compressed_size": 23088
+  },
+  "original_aligned/ground_truth/defect/IMG_0045.JPG_mask2.jpg": {
+   "crc32": 793956303,
+   "compressed_size": 24421
+  },
+  "original_aligned/ground_truth/defect/IMG_0046.JPG_mask2.jpg": {
+   "crc32": 798288707,
+   "compressed_size": 22488
+  },
+  "original_aligned/ground_truth/defect/IMG_0047.JPG_mask2.jpg": {
+   "crc32": 1586411109,
+   "compressed_size": 23168
+  },
+  "original_aligned/ground_truth/defect/IMG_0048.JPG_mask2.jpg": {
+   "crc32": 4249529198,
+   "compressed_size": 23249
+  },
+  "original_aligned/ground_truth/defect/IMG_0049.JPG_mask2.jpg": {
+   "crc32": 1260183597,
+   "compressed_size": 22077
+  },
+  "original_aligned/ground_truth/defect/IMG_0050.JPG_mask2.jpg": {
+   "crc32": 1400927092,
+   "compressed_size": 23451
+  },
+  "original_aligned/ground_truth/defect/IMG_0051.JPG_mask2.jpg": {
+   "crc32": 2805265995,
+   "compressed_size": 23039
+  },
+  "original_aligned/ground_truth/defect/IMG_0052.JPG_mask2.jpg": {
+   "crc32": 1291645315,
+   "compressed_size": 22344
+  },
+  "original_aligned/ground_truth/defect/IMG_0053.JPG_mask2.jpg": {
+   "crc32": 1652090193,
+   "compressed_size": 22486
+  },
+  "original_aligned/ground_truth/defect/IMG_0054.JPG_mask2.jpg": {
+   "crc32": 4276864777,
+   "compressed_size": 22849
+  },
+  "original_aligned/ground_truth/defect/IMG_0055.JPG_mask2.jpg": {
+   "crc32": 1141653350,
+   "compressed_size": 22540
+  },
+  "original_aligned/ground_truth/defect/IMG_0056.JPG_mask2.jpg": {
+   "crc32": 3378061069,
+   "compressed_size": 21777
+  },
+  "original_aligned/test/defect/IMG_0001.JPG.jpg": {
+   "crc32": 656716518,
+   "compressed_size": 3306825
+  },
+  "original_aligned/test/defect/IMG_0002.JPG.jpg": {
+   "crc32": 1717867911,
+   "compressed_size": 2992839
+  },
+  "original_aligned/test/defect/IMG_0003.JPG.jpg": {
+   "crc32": 2874830554,
+   "compressed_size": 3302326
+  },
+  "original_aligned/test/defect/IMG_0004.JPG.jpg": {
+   "crc32": 3936957141,
+   "compressed_size": 3459555
+  },
+  "original_aligned/test/defect/IMG_0005.JPG.jpg": {
+   "crc32": 2503033373,
+   "compressed_size": 2821284
+  },
+  "original_aligned/test/defect/IMG_0006.JPG.jpg": {
+   "crc32": 2781171330,
+   "compressed_size": 2953348
+  },
+  "original_aligned/test/defect/IMG_0007.JPG.jpg": {
+   "crc32": 2293774315,
+   "compressed_size": 3364376
+  },
+  "original_aligned/test/defect/IMG_0008.JPG.jpg": {
+   "crc32": 3604501235,
+   "compressed_size": 3093436
+  },
+  "original_aligned/test/defect/IMG_0009.JPG.jpg": {
+   "crc32": 2966385204,
+   "compressed_size": 2889742
+  },
+  "original_aligned/test/defect/IMG_0010.JPG.jpg": {
+   "crc32": 1559437871,
+   "compressed_size": 3076495
+  },
+  "original_aligned/test/defect/IMG_0012.JPG.jpg": {
+   "crc32": 3788492147,
+   "compressed_size": 3145338
+  },
+  "original_aligned/test/defect/IMG_0013.JPG.jpg": {
+   "crc32": 2017616679,
+   "compressed_size": 2756004
+  },
+  "original_aligned/test/defect/IMG_0014.JPG.jpg": {
+   "crc32": 1770415070,
+   "compressed_size": 3210407
+  },
+  "original_aligned/test/defect/IMG_0015.JPG.jpg": {
+   "crc32": 443300518,
+   "compressed_size": 2787618
+  },
+  "original_aligned/test/defect/IMG_0016.JPG.jpg": {
+   "crc32": 2484921510,
+   "compressed_size": 2984429
+  },
+  "original_aligned/test/defect/IMG_0017.JPG.jpg": {
+   "crc32": 3363635604,
+   "compressed_size": 3081605
+  },
+  "original_aligned/test/defect/IMG_0018.JPG.jpg": {
+   "crc32": 2176252965,
+   "compressed_size": 2977229
+  },
+  "original_aligned/test/defect/IMG_0019.JPG.jpg": {
+   "crc32": 3632379476,
+   "compressed_size": 3311030
+  },
+  "original_aligned/test/defect/IMG_0020.JPG.jpg": {
+   "crc32": 3738260455,
+   "compressed_size": 2913146
+  },
+  "original_aligned/test/defect/IMG_0021.JPG.jpg": {
+   "crc32": 1987205991,
+   "compressed_size": 3243830
+  },
+  "original_aligned/test/defect/IMG_0022.JPG.jpg": {
+   "crc32": 95656003,
+   "compressed_size": 3636342
+  },
+  "original_aligned/test/defect/IMG_0023.JPG.jpg": {
+   "crc32": 1226959660,
+   "compressed_size": 3271848
+  },
+  "original_aligned/test/defect/IMG_0024.JPG.jpg": {
+   "crc32": 3444338714,
+   "compressed_size": 3529242
+  },
+  "original_aligned/test/defect/IMG_0025.JPG.jpg": {
+   "crc32": 2719334361,
+   "compressed_size": 3296544
+  },
+  "original_aligned/test/defect/IMG_0026.JPG.jpg": {
+   "crc32": 940622895,
+   "compressed_size": 3075774
+  },
+  "original_aligned/test/defect/IMG_0027.JPG.jpg": {
+   "crc32": 3539344724,
+   "compressed_size": 2960979
+  },
+  "original_aligned/test/defect/IMG_0028.JPG.jpg": {
+   "crc32": 49612614,
+   "compressed_size": 3415923
+  },
+  "original_aligned/test/defect/IMG_0029.JPG.jpg": {
+   "crc32": 454236637,
+   "compressed_size": 3254607
+  },
+  "original_aligned/test/defect/IMG_0030.JPG.jpg": {
+   "crc32": 2127828001,
+   "compressed_size": 3221763
+  },
+  "original_aligned/test/defect/IMG_0031.JPG.jpg": {
+   "crc32": 929511454,
+   "compressed_size": 3840775
+  },
+  "original_aligned/test/defect/IMG_0032.JPG.jpg": {
+   "crc32": 450614608,
+   "compressed_size": 3498373
+  },
+  "original_aligned/test/defect/IMG_0033.JPG.jpg": {
+   "crc32": 1605903499,
+   "compressed_size": 3794253
+  },
+  "original_aligned/test/defect/IMG_0034.JPG.jpg": {
+   "crc32": 2612238488,
+   "compressed_size": 3393437
+  },
+  "original_aligned/test/defect/IMG_0035.JPG.jpg": {
+   "crc32": 1422230332,
+   "compressed_size": 3423591
+  },
+  "original_aligned/test/defect/IMG_0036.JPG.jpg": {
+   "crc32": 3459012090,
+   "compressed_size": 3423122
+  },
+  "original_aligned/test/defect/IMG_0037.JPG.jpg": {
+   "crc32": 4006889759,
+   "compressed_size": 3170572
+  },
+  "original_aligned/test/defect/IMG_0038.JPG.jpg": {
+   "crc32": 2122715716,
+   "compressed_size": 3489348
+  },
+  "original_aligned/test/defect/IMG_0039.JPG.jpg": {
+   "crc32": 3221693480,
+   "compressed_size": 3317834
+  },
+  "original_aligned/test/defect/IMG_0040.JPG.jpg": {
+   "crc32": 2297670275,
+   "compressed_size": 3547550
+  },
+  "original_aligned/test/defect/IMG_0041.JPG.jpg": {
+   "crc32": 2122656976,
+   "compressed_size": 3863237
+  },
+  "original_aligned/test/defect/IMG_0042.JPG.jpg": {
+   "crc32": 1508249843,
+   "compressed_size": 3307691
+  },
+  "original_aligned/test/defect/IMG_0043.JPG.jpg": {
+   "crc32": 1247584855,
+   "compressed_size": 3266419
+  },
+  "original_aligned/test/defect/IMG_0044.JPG.jpg": {
+   "crc32": 3161903377,
+   "compressed_size": 3384100
+  },
+  "original_aligned/test/defect/IMG_0045.JPG.jpg": {
+   "crc32": 3926046740,
+   "compressed_size": 3322527
+  },
+  "original_aligned/test/defect/IMG_0046.JPG.jpg": {
+   "crc32": 3558621421,
+   "compressed_size": 3043043
+  },
+  "original_aligned/test/defect/IMG_0047.JPG.jpg": {
+   "crc32": 374230680,
+   "compressed_size": 3721460
+  },
+  "original_aligned/test/defect/IMG_0048.JPG.jpg": {
+   "crc32": 329223254,
+   "compressed_size": 3816729
+  },
+  "original_aligned/test/defect/IMG_0049.JPG.jpg": {
+   "crc32": 510991,
+   "compressed_size": 3876446
+  },
+  "original_aligned/test/defect/IMG_0050.JPG.jpg": {
+   "crc32": 86862901,
+   "compressed_size": 3912190
+  },
+  "original_aligned/test/defect/IMG_0051.JPG.jpg": {
+   "crc32": 919169107,
+   "compressed_size": 3642843
+  },
+  "original_aligned/test/defect/IMG_0052.JPG.jpg": {
+   "crc32": 2521276305,
+   "compressed_size": 3586454
+  },
+  "original_aligned/test/defect/IMG_0053.JPG.jpg": {
+   "crc32": 509289052,
+   "compressed_size": 3768181
+  },
+  "original_aligned/test/defect/IMG_0054.JPG.jpg": {
+   "crc32": 682485764,
+   "compressed_size": 3902542
+  },
+  "original_aligned/test/defect/IMG_0055.JPG.jpg": {
+   "crc32": 560666704,
+   "compressed_size": 3641575
+  },
+  "original_aligned/test/defect/IMG_0056.JPG.jpg": {
+   "crc32": 395100733,
+   "compressed_size": 3989266
+  },
+  "original_aligned/test/good/0006.jpg": {
+   "crc32": 169685,
+   "compressed_size": 3435016
+  },
+  "original_aligned/test/good/0012.jpg": {
+   "crc32": 4190734678,
+   "compressed_size": 2786482
+  },
+  "original_aligned/test/good/0014.jpg": {
+   "crc32": 1601558686,
+   "compressed_size": 2630304
+  },
+  "original_aligned/test/good/0016.jpg": {
+   "crc32": 1237205362,
+   "compressed_size": 2515378
+  },
+  "original_aligned/test/good/0024.jpg": {
+   "crc32": 1112446947,
+   "compressed_size": 2657921
+  },
+  "original_aligned/test/good/0045.jpg": {
+   "crc32": 542008613,
+   "compressed_size": 2970935
+  },
+  "original_aligned/test/good/0046.jpg": {
+   "crc32": 3089136577,
+   "compressed_size": 3102078
+  },
+  "original_aligned/test/good/0047.jpg": {
+   "crc32": 2752046297,
+   "compressed_size": 3040568
+  },
+  "original_aligned/test/good/0049.jpg": {
+   "crc32": 4064303871,
+   "compressed_size": 3245975
+  },
+  "original_aligned/test/good/0051.jpg": {
+   "crc32": 2272502740,
+   "compressed_size": 3078694
+  },
+  "original_aligned/train/good/0001.jpg": {
+   "crc32": 2785815332,
+   "compressed_size": 2905043
+  },
+  "original_aligned/train/good/0007.jpg": {
+   "crc32": 1351630972,
+   "compressed_size": 2725882
+  },
+  "original_aligned/train/good/0010.jpg": {
+   "crc32": 1936946262,
+   "compressed_size": 2675951
+  },
+  "original_aligned/train/good/0014.jpg": {
+   "crc32": 1738564367,
+   "compressed_size": 2748442
+  },
+  "original_aligned/train/good/0018.jpg": {
+   "crc32": 3021127484,
+   "compressed_size": 2702760
+  },
+  "original_aligned/train/good/0019.jpg": {
+   "crc32": 2311981007,
+   "compressed_size": 2853097
+  },
+  "original_aligned/train/good/0025.jpg": {
+   "crc32": 1223367821,
+   "compressed_size": 2663555
+  },
+  "original_aligned/train/good/0026.jpg": {
+   "crc32": 3133634709,
+   "compressed_size": 2628121
+  },
+  "original_aligned/train/good/0038.jpg": {
+   "crc32": 3036430634,
+   "compressed_size": 2743505
+  },
+  "original_aligned/train/good/0049.jpg": {
+   "crc32": 740865050,
+   "compressed_size": 3338066
+  },
+  "original_aligned/train/good/0052.jpg": {
+   "crc32": 295397850,
+   "compressed_size": 2923064
+  },
+  "original_aligned/train/good/0058.jpg": {
+   "crc32": 2991542220,
+   "compressed_size": 2911705
+  },
+  "original_aligned/train/good/0059.jpg": {
+   "crc32": 571530154,
+   "compressed_size": 2911116
+  },
+  "original_aligned/train/good/0066.jpg": {
+   "crc32": 3929693334,
+   "compressed_size": 2925475
+  },
+  "original_aligned/train/good/0068.jpg": {
+   "crc32": 145789016,
+   "compressed_size": 3008202
+  },
+  "original_aligned/train/good/0072.jpg": {
+   "crc32": 3495247896,
+   "compressed_size": 2682178
+  },
+  "original_aligned/train/good/0074.jpg": {
+   "crc32": 713610057,
+   "compressed_size": 2751441
+  },
+  "original_aligned/train/good/0081.jpg": {
+   "crc32": 3330969414,
+   "compressed_size": 2732709
+  },
+  "original_aligned/train/good/0083.jpg": {
+   "crc32": 3554085505,
+   "compressed_size": 2971633
+  },
+  "original_aligned/train/good/0100.jpg": {
+   "crc32": 2276654460,
+   "compressed_size": 3031130
+  },
+  "original_aligned/train/good/0105.jpg": {
+   "crc32": 489460485,
+   "compressed_size": 2841846
+  },
+  "original_aligned/train/good/0107.jpg": {
+   "crc32": 1238435366,
+   "compressed_size": 2669821
+  },
+  "original_aligned/train/good/0113.jpg": {
+   "crc32": 2325724224,
+   "compressed_size": 3038027
+  },
+  "original_aligned/train/good/0118.jpg": {
+   "crc32": 2535484984,
+   "compressed_size": 2805354
+  },
+  "original_aligned/train/good/0120.jpg": {
+   "crc32": 1577003891,
+   "compressed_size": 3100384
+  },
+  "original_aligned/train/good/0125.jpg": {
+   "crc32": 576223708,
+   "compressed_size": 2941151
+  },
+  "original_aligned/train/good/0135.jpg": {
+   "crc32": 2698874149,
+   "compressed_size": 3096607
+  },
+  "original_aligned/train/good/0136.jpg": {
+   "crc32": 2786946968,
+   "compressed_size": 2933256
+  },
+  "original_aligned/train/good/0151.jpg": {
+   "crc32": 2930525701,
+   "compressed_size": 2857373
+  },
+  "original_aligned/train/good/0152.jpg": {
+   "crc32": 943138292,
+   "compressed_size": 3146573
+  },
+  "original_aligned/train/good/0167.jpg": {
+   "crc32": 1124097350,
+   "compressed_size": 3113679
+  },
+  "original_aligned/train/good/0168.jpg": {
+   "crc32": 4206785801,
+   "compressed_size": 2779445
+  },
+  "original_aligned/train/good/0170.jpg": {
+   "crc32": 2789595995,
+   "compressed_size": 2547893
+  },
+  "original_aligned/train/good/0179.jpg": {
+   "crc32": 1349795540,
+   "compressed_size": 2991876
+  },
+  "original_aligned/train/good/0180.jpg": {
+   "crc32": 4224182795,
+   "compressed_size": 2970595
+  },
+  "original_aligned/train/good/0191.jpg": {
+   "crc32": 2835988474,
+   "compressed_size": 2590783
+  },
+  "original_aligned/train/good/0210.jpg": {
+   "crc32": 936980251,
+   "compressed_size": 2523181
+  },
+  "original_aligned/train/good/0213.jpg": {
+   "crc32": 725684812,
+   "compressed_size": 2789903
+  },
+  "original_aligned/train/good/0223.jpg": {
+   "crc32": 1926897670,
+   "compressed_size": 2750149
+  },
+  "original_aligned/train/good/0225.jpg": {
+   "crc32": 119307243,
+   "compressed_size": 3066190
+  },
+  "original_aligned/train/good/0226.jpg": {
+   "crc32": 3948141297,
+   "compressed_size": 2940589
+  },
+  "original_aligned/train/good/0243.jpg": {
+   "crc32": 1317080515,
+   "compressed_size": 2709424
+  },
+  "original_aligned/train/good/0253.jpg": {
+   "crc32": 1304218202,
+   "compressed_size": 2583212
+  },
+  "original_aligned/train/good/0257.jpg": {
+   "crc32": 1303810338,
+   "compressed_size": 2796185
+  },
+  "original_aligned/train/good/0280.jpg": {
+   "crc32": 3772262149,
+   "compressed_size": 2769665
+  },
+  "original_aligned/train/good/0288.jpg": {
+   "crc32": 2689710059,
+   "compressed_size": 2829558
+  },
+  "original_aligned/train/good/0301.jpg": {
+   "crc32": 1063111563,
+   "compressed_size": 2809338
+  },
+  "original_aligned/train/good/0302.jpg": {
+   "crc32": 4283754500,
+   "compressed_size": 3467698
+  },
+  "original_aligned/train/good/0311.jpg": {
+   "crc32": 965447162,
+   "compressed_size": 3500544
+  },
+  "original_aligned/train/good/0314.jpg": {
+   "crc32": 1649631433,
+   "compressed_size": 2966009
+  },
+  "original_aligned/train/good/0319.jpg": {
+   "crc32": 462018706,
+   "compressed_size": 3313159
+  },
+  "original_aligned/train/good/0327.jpg": {
+   "crc32": 1561627010,
+   "compressed_size": 3428022
+  },
+  "original_aligned/train/good/0341.jpg": {
+   "crc32": 1880795473,
+   "compressed_size": 2647175
+  },
+  "original_aligned/train/good/0342.jpg": {
+   "crc32": 2181533087,
+   "compressed_size": 2932933
+  },
+  "original_aligned/train/good/0349.jpg": {
+   "crc32": 412452216,
+   "compressed_size": 3344527
+  },
+  "original_aligned/train/good/0357.jpg": {
+   "crc32": 421009271,
+   "compressed_size": 3136277
+  },
+  "original_aligned/train/good/0361.jpg": {
+   "crc32": 1988086356,
+   "compressed_size": 2816481
+  },
+  "original_aligned/train/good/0363.jpg": {
+   "crc32": 1097938991,
+   "compressed_size": 2821554
+  },
+  "original_aligned/train/good/0366.jpg": {
+   "crc32": 1940507999,
+   "compressed_size": 2820192
+  },
+  "original_aligned/train/good/0371.jpg": {
+   "crc32": 2165165985,
+   "compressed_size": 3338397
+  },
+  "original_aligned/train/good/0376.jpg": {
+   "crc32": 185787252,
+   "compressed_size": 3151095
+  },
+  "original_aligned/train/good/0383.jpg": {
+   "crc32": 1233191189,
+   "compressed_size": 2926416
+  },
+  "original_aligned/train/good/0390.jpg": {
+   "crc32": 3825279369,
+   "compressed_size": 3068156
+  },
+  "original_aligned/train/good/0396.jpg": {
+   "crc32": 357241792,
+   "compressed_size": 3157084
+  },
+  "original_aligned/train/good/0413.jpg": {
+   "crc32": 2283253346,
+   "compressed_size": 3076915
+  },
+  "original_aligned/train/good/0417.jpg": {
+   "crc32": 2189048165,
+   "compressed_size": 3648247
+  },
+  "original_aligned/train/good/0431.jpg": {
+   "crc32": 2242132400,
+   "compressed_size": 3098290
+  },
+  "original_aligned/train/good/0432.jpg": {
+   "crc32": 1292908922,
+   "compressed_size": 3165592
+  },
+  "original_aligned/train/good/0433.jpg": {
+   "crc32": 2333206300,
+   "compressed_size": 3301591
+  },
+  "original_aligned/train/good/0437.jpg": {
+   "crc32": 2958913703,
+   "compressed_size": 3343913
+  },
+  "original_aligned/train/good/0440.jpg": {
+   "crc32": 3680639502,
+   "compressed_size": 2791706
+  },
+  "original_aligned/train/good/0444.jpg": {
+   "crc32": 4238586218,
+   "compressed_size": 3068402
+  },
+  "original_aligned/train/good/0445.jpg": {
+   "crc32": 1214742059,
+   "compressed_size": 3300046
+  },
+  "original_aligned/train/good/0448.jpg": {
+   "crc32": 2442061159,
+   "compressed_size": 3316413
+  },
+  "original_aligned/train/good/0461.jpg": {
+   "crc32": 2739095233,
+   "compressed_size": 2897154
+  },
+  "original_aligned/train/good/0469.jpg": {
+   "crc32": 2122058713,
+   "compressed_size": 3021526
+  },
+  "original_aligned/train/good/0478.jpg": {
+   "crc32": 7433182,
+   "compressed_size": 3281033
+  },
+  "original_aligned/train/good/0479.jpg": {
+   "crc32": 2673925488,
+   "compressed_size": 3310070
+  },
+  "original_aligned/train/good/0490.jpg": {
+   "crc32": 2371009327,
+   "compressed_size": 2798268
+  },
+  "original_aligned/train/good/0492.jpg": {
+   "crc32": 2392696322,
+   "compressed_size": 2634190
+  },
+  "original_aligned/train/good/0493.jpg": {
+   "crc32": 882776934,
+   "compressed_size": 2700257
+  },
+  "original_aligned/train/good/0495.jpg": {
+   "crc32": 819398743,
+   "compressed_size": 2941906
+  },
+  "original_aligned/train/good/0496.jpg": {
+   "crc32": 2971512658,
+   "compressed_size": 2801291
+  },
+  "original_aligned/train/good/0501.jpg": {
+   "crc32": 225362917,
+   "compressed_size": 2839181
+  },
+  "original_aligned/train/good/0502.jpg": {
+   "crc32": 3173247305,
+   "compressed_size": 2422227
+  },
+  "original_aligned/train/good/0504.jpg": {
+   "crc32": 4202802062,
+   "compressed_size": 2825052
+  },
+  "original_aligned/train/good/0509.jpg": {
+   "crc32": 3711691010,
+   "compressed_size": 2470583
+  },
+  "original_aligned/train/good/0528.jpg": {
+   "crc32": 2764642101,
+   "compressed_size": 2001501
+  },
+  "original_aligned/train/good/0529.jpg": {
+   "crc32": 1119230270,
+   "compressed_size": 2401314
+  },
+  "original_aligned/train/good/0530.jpg": {
+   "crc32": 1342330719,
+   "compressed_size": 2297942
+  },
+  "original_aligned/train/good/0533.jpg": {
+   "crc32": 2736693795,
+   "compressed_size": 2449289
+  },
+  "original_aligned/train/good/0534.jpg": {
+   "crc32": 1498440175,
+   "compressed_size": 2376046
+  },
+  "original_aligned/train/good/0540.jpg": {
+   "crc32": 201253542,
+   "compressed_size": 2586104
+  },
+  "original_aligned/train/good/0541.jpg": {
+   "crc32": 966689199,
+   "compressed_size": 2592154
+  },
+  "original_aligned/train/good/0543.jpg": {
+   "crc32": 1751349810,
+   "compressed_size": 2545544
+  },
+  "original_aligned/train/good/0550.jpg": {
+   "crc32": 1385831717,
+   "compressed_size": 2539321
+  },
+  "original_aligned/train/good/0555.jpg": {
+   "crc32": 1426073478,
+   "compressed_size": 2857998
+  },
+  "original_aligned/train/good/0557.jpg": {
+   "crc32": 3826820240,
+   "compressed_size": 2534647
+  },
+  "original_aligned/train/good/0565.jpg": {
+   "crc32": 3887680067,
+   "compressed_size": 3112231
+  },
+  "original_aligned/train/good/0568.jpg": {
+   "crc32": 3011998471,
+   "compressed_size": 2794392
+  },
+  "original_aligned/train/good/0569.jpg": {
+   "crc32": 2139116487,
+   "compressed_size": 2980716
+  },
+  "original_aligned/train/good/0582.jpg": {
+   "crc32": 2460776547,
+   "compressed_size": 2616244
+  },
+  "original_aligned/train/good/0585.jpg": {
+   "crc32": 488064548,
+   "compressed_size": 2738856
+  },
+  "original_aligned/train/good/0588.jpg": {
+   "crc32": 1344065519,
+   "compressed_size": 2770181
+  },
+  "original_aligned/train/good/0591.jpg": {
+   "crc32": 3518771313,
+   "compressed_size": 2913716
+  },
+  "original_aligned/train/good/0616.jpg": {
+   "crc32": 4133166099,
+   "compressed_size": 2567745
+  },
+  "original_aligned/train/good/0618.jpg": {
+   "crc32": 2467452306,
+   "compressed_size": 2648761
+  },
+  "original_aligned/train/good/0625.jpg": {
+   "crc32": 2292985412,
+   "compressed_size": 2498676
+  },
+  "original_aligned/train/good/0626.jpg": {
+   "crc32": 3523753776,
+   "compressed_size": 2755058
+  },
+  "original_aligned/train/good/0633.jpg": {
+   "crc32": 3197730217,
+   "compressed_size": 2747243
+  },
+  "original_aligned/train/good/0635.jpg": {
+   "crc32": 2928494030,
+   "compressed_size": 2763627
+  },
+  "original_aligned/train/good/0641.jpg": {
+   "crc32": 2214242702,
+   "compressed_size": 2646163
+  },
+  "original_aligned/train/good/0645.jpg": {
+   "crc32": 3640824074,
+   "compressed_size": 2509690
+  },
+  "original_aligned/train/good/0647.jpg": {
+   "crc32": 2412653856,
+   "compressed_size": 2619271
+  },
+  "original_aligned/train/good/0657.jpg": {
+   "crc32": 2092730194,
+   "compressed_size": 2438676
+  },
+  "original_aligned/train/good/0677.jpg": {
+   "crc32": 2183579351,
+   "compressed_size": 2849870
+  },
+  "original_aligned/train/good/0681.jpg": {
+   "crc32": 3556600866,
+   "compressed_size": 2566073
+  },
+  "original_aligned/train/good/0682.jpg": {
+   "crc32": 1566629433,
+   "compressed_size": 2747331
+  },
+  "original_aligned/train/good/0688.jpg": {
+   "crc32": 424291143,
+   "compressed_size": 2764328
+  },
+  "original_aligned/train/good/0707.jpg": {
+   "crc32": 2221472993,
+   "compressed_size": 2719309
+  },
+  "original_aligned/train/good/0714.jpg": {
+   "crc32": 2360852296,
+   "compressed_size": 2919695
+  },
+  "original_aligned/train/good/0718.jpg": {
+   "crc32": 3335675255,
+   "compressed_size": 2745516
+  },
+  "original_aligned/train/good/0723.jpg": {
+   "crc32": 2958812736,
+   "compressed_size": 2719968
+  },
+  "original_aligned/train/good/0727.jpg": {
+   "crc32": 3052327419,
+   "compressed_size": 3071184
+  },
+  "original_aligned/train/good/0740.jpg": {
+   "crc32": 39616286,
+   "compressed_size": 2935437
+  },
+  "original_aligned/train/good/0743.jpg": {
+   "crc32": 1793763444,
+   "compressed_size": 2646422
+  },
+  "original_aligned/train/good/0745.jpg": {
+   "crc32": 3750876538,
+   "compressed_size": 3045089
+  },
+  "original_aligned/train/good/0748.jpg": {
+   "crc32": 1383872388,
+   "compressed_size": 2716208
+  },
+  "original_aligned/train/good/0750.jpg": {
+   "crc32": 1738465704,
+   "compressed_size": 2782125
+  },
+  "original_aligned/train/good/0753.jpg": {
+   "crc32": 2152097407,
+   "compressed_size": 2955128
+  },
+  "original_aligned/train/good/0754.jpg": {
+   "crc32": 759725536,
+   "compressed_size": 2752363
+  },
+  "original_aligned/train/good/0758.jpg": {
+   "crc32": 2967456776,
+   "compressed_size": 2780375
+  },
+  "original_aligned/train/good/0761.jpg": {
+   "crc32": 1628062596,
+   "compressed_size": 2688739
+  },
+  "original_aligned/train/good/0763.jpg": {
+   "crc32": 592859977,
+   "compressed_size": 3515114
+  },
+  "original_aligned/train/good/0764.jpg": {
+   "crc32": 2452734074,
+   "compressed_size": 2914359
+  },
+  "original_aligned/train/good/0765.jpg": {
+   "crc32": 1135904603,
+   "compressed_size": 3272390
+  },
+  "original_aligned/train/good/0771.jpg": {
+   "crc32": 2553377982,
+   "compressed_size": 3196329
+  },
+  "original_aligned/train/good/0775.jpg": {
+   "crc32": 1732321315,
+   "compressed_size": 3428795
+  },
+  "original_aligned/train/good/0786.jpg": {
+   "crc32": 3143492851,
+   "compressed_size": 3085250
+  },
+  "original_aligned/train/good/0795.jpg": {
+   "crc32": 3448235108,
+   "compressed_size": 2905899
+  },
+  "original_aligned/train/good/0805.jpg": {
+   "crc32": 2540297362,
+   "compressed_size": 3459831
+  },
+  "original_aligned/train/good/0807.jpg": {
+   "crc32": 777708438,
+   "compressed_size": 3429182
+  },
+  "original_aligned/train/good/0842.jpg": {
+   "crc32": 900316857,
+   "compressed_size": 3098759
+  },
+  "original_aligned/train/good/0851.jpg": {
+   "crc32": 3019380040,
+   "compressed_size": 2597032
+  },
+  "original_aligned/train/good/0856.jpg": {
+   "crc32": 1830586004,
+   "compressed_size": 2526838
+  },
+  "original_aligned/train/good/0861.jpg": {
+   "crc32": 201394106,
+   "compressed_size": 2656509
+  },
+  "original_aligned/train/good/0875.jpg": {
+   "crc32": 652803155,
+   "compressed_size": 2876283
+  },
+  "original_aligned/train/good/0884.jpg": {
+   "crc32": 4291536334,
+   "compressed_size": 2820169
+  },
+  "original_aligned/train/good/0894.jpg": {
+   "crc32": 3068628462,
+   "compressed_size": 3062969
+  },
+  "original_aligned/train/good/0895.jpg": {
+   "crc32": 4276538915,
+   "compressed_size": 2981954
+  },
+  "original_aligned/train/good/0897.jpg": {
+   "crc32": 952818706,
+   "compressed_size": 2941155
+  },
+  "original_aligned/train/good/0898.jpg": {
+   "crc32": 1053299221,
+   "compressed_size": 2634129
+  },
+  "original_aligned/train/good/0901.jpg": {
+   "crc32": 1395467735,
+   "compressed_size": 3037249
+  },
+  "original_aligned/train/good/0908.jpg": {
+   "crc32": 371876329,
+   "compressed_size": 3006777
+  },
+  "original_aligned/train/good/0919.jpg": {
+   "crc32": 1323671555,
+   "compressed_size": 2679003
+  },
+  "original_aligned/train/good/0921.jpg": {
+   "crc32": 560518786,
+   "compressed_size": 2910829
+  },
+  "original_aligned/train/good/0925.jpg": {
+   "crc32": 1642847046,
+   "compressed_size": 3175140
+  },
+  "original_aligned/train/good/0940.jpg": {
+   "crc32": 2273263628,
+   "compressed_size": 2947396
+  },
+  "original_aligned/train/good/0942.jpg": {
+   "crc32": 3277041886,
+   "compressed_size": 3080698
+  },
+  "original_aligned/train/good/0959.jpg": {
+   "crc32": 4255010737,
+   "compressed_size": 3412319
+  },
+  "original_aligned/train/good/0967.jpg": {
+   "crc32": 2376829277,
+   "compressed_size": 3345886
+  },
+  "original_aligned/train/good/0970.jpg": {
+   "crc32": 1732520437,
+   "compressed_size": 3763096
+  },
+  "original_aligned/train/good/0972.jpg": {
+   "crc32": 198817937,
+   "compressed_size": 3523825
+  },
+  "original_aligned/train/good/0981.jpg": {
+   "crc32": 1780648377,
+   "compressed_size": 2983241
+  },
+  "original_aligned/train/good/0990.jpg": {
+   "crc32": 4185190373,
+   "compressed_size": 3044161
+  },
+  "original_aligned/train/good/0993.jpg": {
+   "crc32": 2722713594,
+   "compressed_size": 3121380
+  },
+  "original_aligned/train/good/1004.jpg": {
+   "crc32": 1537866147,
+   "compressed_size": 3298737
+  },
+  "original_aligned/train/good/1005.jpg": {
+   "crc32": 1444940754,
+   "compressed_size": 3331003
+  },
+  "original_aligned/train/good/1014.jpg": {
+   "crc32": 3196970687,
+   "compressed_size": 2815225
+  },
+  "original_aligned/train/good/1019.jpg": {
+   "crc32": 3916214181,
+   "compressed_size": 3038568
+  },
+  "original_aligned/train/good/1023.jpg": {
+   "crc32": 2774754366,
+   "compressed_size": 3059104
+  },
+  "original_aligned/train/good/1033.jpg": {
+   "crc32": 3128825699,
+   "compressed_size": 2791447
+  },
+  "original_aligned/train/good/1040.jpg": {
+   "crc32": 2372950416,
+   "compressed_size": 2847679
+  },
+  "original_aligned/train/good/1046.jpg": {
+   "crc32": 961586478,
+   "compressed_size": 2838782
+  },
+  "original_aligned/train/good/1054.jpg": {
+   "crc32": 1796694320,
+   "compressed_size": 2912063
+  },
+  "original_aligned/train/good/1059.jpg": {
+   "crc32": 1282193645,
+   "compressed_size": 3109955
+  },
+  "original_aligned/train/good/1060.jpg": {
+   "crc32": 3202556218,
+   "compressed_size": 3185914
+  },
+  "original_aligned/train/good/1061.jpg": {
+   "crc32": 4040630472,
+   "compressed_size": 3086859
+  },
+  "original_aligned/train/good/1063.jpg": {
+   "crc32": 3444535457,
+   "compressed_size": 3041567
+  },
+  "original_aligned/train/good/1068.jpg": {
+   "crc32": 1686631688,
+   "compressed_size": 3060927
+  },
+  "original_aligned/train/good/1072.jpg": {
+   "crc32": 4223821502,
+   "compressed_size": 3165420
+  },
+  "original_aligned/train/good/1073.jpg": {
+   "crc32": 826081702,
+   "compressed_size": 3161841
+  },
+  "original_aligned/train/good/1080.jpg": {
+   "crc32": 1089041299,
+   "compressed_size": 3104941
+  },
+  "original_aligned/train/good/1081.jpg": {
+   "crc32": 1308627124,
+   "compressed_size": 3174855
+  },
+  "original_aligned/train/good/1084.jpg": {
+   "crc32": 3495391151,
+   "compressed_size": 3191111
+  },
+  "original_aligned/train/good/1093.jpg": {
+   "crc32": 3281954295,
+   "compressed_size": 3180590
+  },
+  "original_aligned/train/good/1108.jpg": {
+   "crc32": 275209815,
+   "compressed_size": 3121096
+  },
+  "original_aligned/train/good/1110.jpg": {
+   "crc32": 3204833411,
+   "compressed_size": 3033585
+  },
+  "original_aligned/train/good/1117.jpg": {
+   "crc32": 1217421685,
+   "compressed_size": 2996980
+  },
+  "original_aligned/train/good/1130.jpg": {
+   "crc32": 597553297,
+   "compressed_size": 3148814
+  },
+  "original_aligned/train/good/1146.jpg": {
+   "crc32": 315967623,
+   "compressed_size": 3030790
+  },
+  "original_aligned/train/good/1155.jpg": {
+   "crc32": 1049691238,
+   "compressed_size": 3014855
+  },
+  "original_aligned/train/good/1163.jpg": {
+   "crc32": 2053719669,
+   "compressed_size": 3311394
+  },
+  "original_aligned/train/good/1165.jpg": {
+   "crc32": 3201849423,
+   "compressed_size": 3114707
+  },
+  "original_aligned/train/good/1186.jpg": {
+   "crc32": 1388600343,
+   "compressed_size": 3252884
+  },
+  "original_aligned/train/good/1188.jpg": {
+   "crc32": 345411401,
+   "compressed_size": 3089847
+  },
+  "original_aligned/train/good/1189.jpg": {
+   "crc32": 2614190915,
+   "compressed_size": 3167595
+  },
+  "original_aligned/train/good/1196.jpg": {
+   "crc32": 3852573245,
+   "compressed_size": 3095913
+  },
+  "original_aligned/train/good/1198.jpg": {
+   "crc32": 1726729082,
+   "compressed_size": 3101608
+  },
+  "original_aligned/train/good/1207.jpg": {
+   "crc32": 4084232771,
+   "compressed_size": 3126358
+  },
+  "original_aligned/train/good/1209.jpg": {
+   "crc32": 1238784318,
+   "compressed_size": 3223212
+  },
+  "original_aligned/train/good/1217.jpg": {
+   "crc32": 3192879623,
+   "compressed_size": 3089642
+  },
+  "original_aligned/train/good/1221.jpg": {
+   "crc32": 4184671993,
+   "compressed_size": 3105985
+  },
+  "original_aligned/train/good/1224.jpg": {
+   "crc32": 3778756938,
+   "compressed_size": 2834120
+  },
+  "original_aligned/train/good/1225.jpg": {
+   "crc32": 2655436074,
+   "compressed_size": 2859369
+  },
+  "original_aligned/train/good/1236.jpg": {
+   "crc32": 2788092948,
+   "compressed_size": 2946128
+  },
+  "original_aligned/train/good/1243.jpg": {
+   "crc32": 1095651187,
+   "compressed_size": 3014544
+  },
+  "original_aligned/train/good/1252.jpg": {
+   "crc32": 2563483525,
+   "compressed_size": 3129419
+  },
+  "original_aligned/train/good/1260.jpg": {
+   "crc32": 3696169543,
+   "compressed_size": 2965432
+  },
+  "original_aligned/train/good/1271.jpg": {
+   "crc32": 2109539741,
+   "compressed_size": 2953982
+  },
+  "original_aligned/train/good/1278.jpg": {
+   "crc32": 4098030717,
+   "compressed_size": 2864470
+  },
+  "original_aligned/train/good/1279.jpg": {
+   "crc32": 3111780557,
+   "compressed_size": 2709519
+  },
+  "original_aligned/train/good/1281.jpg": {
+   "crc32": 2502390750,
+   "compressed_size": 2987752
+  },
+  "original_aligned/train/good/1284.jpg": {
+   "crc32": 1544151243,
+   "compressed_size": 2833708
+  },
+  "original_aligned/train/good/1290.jpg": {
+   "crc32": 2645338515,
+   "compressed_size": 3086773
+  },
+  "original_aligned/train/good/1302.jpg": {
+   "crc32": 3579365902,
+   "compressed_size": 3076048
+  },
+  "original_aligned/train/good/1306.jpg": {
+   "crc32": 1106378614,
+   "compressed_size": 2971589
+  },
+  "original_aligned/train/good/1315.jpg": {
+   "crc32": 229800580,
+   "compressed_size": 2907446
+  },
+  "original_aligned/train/good/1327.jpg": {
+   "crc32": 1082759121,
+   "compressed_size": 2607412
+  },
+  "original_aligned/train/good/1333.jpg": {
+   "crc32": 702848515,
+   "compressed_size": 2998438
+  },
+  "original_aligned/train/good/1341.jpg": {
+   "crc32": 2841160883,
+   "compressed_size": 2367235
+  },
+  "original_aligned/train/good/1349.jpg": {
+   "crc32": 311905067,
+   "compressed_size": 2613201
+  },
+  "original_aligned/train/good/1355.jpg": {
+   "crc32": 1386478715,
+   "compressed_size": 2725417
+  },
+  "original_aligned/train/good/1368.jpg": {
+   "crc32": 4141141240,
+   "compressed_size": 3370617
+  },
+  "original_aligned/train/good/1372.jpg": {
+   "crc32": 3226734491,
+   "compressed_size": 2827147
+  },
+  "original_aligned/train/good/1383.jpg": {
+   "crc32": 3281539655,
+   "compressed_size": 2971338
+  },
+  "original_aligned/train/good/1402.jpg": {
+   "crc32": 2511218224,
+   "compressed_size": 2823788
+  },
+  "original_aligned/train/good/1404.jpg": {
+   "crc32": 4279256300,
+   "compressed_size": 2809443
+  },
+  "original_aligned/train/good/1412.jpg": {
+   "crc32": 997889040,
+   "compressed_size": 2986182
+  },
+  "original_aligned/train/good/1416.jpg": {
+   "crc32": 2945868435,
+   "compressed_size": 3177647
+  },
+  "original_aligned/train/good/1419.jpg": {
+   "crc32": 1491386547,
+   "compressed_size": 3219814
+  },
+  "original_aligned/train/good/1423.jpg": {
+   "crc32": 2363981888,
+   "compressed_size": 2785290
+  },
+  "original_aligned/train/good/1428.jpg": {
+   "crc32": 4088926425,
+   "compressed_size": 3362572
+  },
+  "original_aligned/train/good/1443.jpg": {
+   "crc32": 3877980123,
+   "compressed_size": 3185645
+  },
+  "original_aligned/train/good/1448.jpg": {
+   "crc32": 3682676420,
+   "compressed_size": 2835642
+  },
+  "original_aligned/train/good/1457.jpg": {
+   "crc32": 1671076503,
+   "compressed_size": 3182279
+  },
+  "original_aligned/train/good/1461.jpg": {
+   "crc32": 690821981,
+   "compressed_size": 2936768
+  },
+  "original_aligned/train/good/1470.jpg": {
+   "crc32": 4011779421,
+   "compressed_size": 3008063
+  },
+  "original_aligned/train/good/1487.jpg": {
+   "crc32": 1009983324,
+   "compressed_size": 3017745
+  },
+  "original_aligned/train/good/1492.jpg": {
+   "crc32": 3402671022,
+   "compressed_size": 2961208
+  },
+  "original_aligned/train/good/1502.jpg": {
+   "crc32": 811398179,
+   "compressed_size": 3094179
+  },
+  "original_aligned/train/good/1509.jpg": {
+   "crc32": 4235631777,
+   "compressed_size": 2825924
+  },
+  "original_aligned/train/good/1513.jpg": {
+   "crc32": 280288381,
+   "compressed_size": 3236047
+  },
+  "original_aligned/train/good/1522.jpg": {
+   "crc32": 1913256312,
+   "compressed_size": 3200484
+  },
+  "original_aligned/train/good/1526.jpg": {
+   "crc32": 1169109242,
+   "compressed_size": 3225719
+  },
+  "original_aligned/train/good/1527.jpg": {
+   "crc32": 3575538361,
+   "compressed_size": 3177964
+  },
+  "original_aligned/train/good/1532.jpg": {
+   "crc32": 208062581,
+   "compressed_size": 2720383
+  },
+  "original_aligned/train/good/1534.jpg": {
+   "crc32": 2519319253,
+   "compressed_size": 3225061
+  },
+  "original_aligned/train/good/1543.jpg": {
+   "crc32": 2958928934,
+   "compressed_size": 3207600
+  },
+  "original_aligned/train/good/1547.jpg": {
+   "crc32": 1000898852,
+   "compressed_size": 2953024
+  },
+  "original_aligned/train/good/1549.jpg": {
+   "crc32": 358447871,
+   "compressed_size": 3079838
+  },
+  "original_aligned/train/good/1560.jpg": {
+   "crc32": 3015295899,
+   "compressed_size": 2696289
+  },
+  "original_aligned/train/good/1561.jpg": {
+   "crc32": 2272842543,
+   "compressed_size": 3086042
+  },
+  "original_aligned/train/good/1562.jpg": {
+   "crc32": 2352562470,
+   "compressed_size": 2930517
+  },
+  "original_aligned/train/good/1569.jpg": {
+   "crc32": 1572631070,
+   "compressed_size": 3089628
+  },
+  "original_aligned/train/good/1570.jpg": {
+   "crc32": 938164172,
+   "compressed_size": 2746259
+  },
+  "original_aligned/train/good/1574.jpg": {
+   "crc32": 2813467940,
+   "compressed_size": 3150153
+  },
+  "original_aligned/train/good/1592.jpg": {
+   "crc32": 2777537910,
+   "compressed_size": 2814121
+  },
+  "original_aligned/train/good/1608.jpg": {
+   "crc32": 2719080744,
+   "compressed_size": 3088047
+  },
+  "original_aligned/train/good/1610.jpg": {
+   "crc32": 544798886,
+   "compressed_size": 2671464
+  },
+  "original_aligned/train/good/1620.jpg": {
+   "crc32": 2237881520,
+   "compressed_size": 3467093
+  },
+  "original_aligned/train/good/1622.jpg": {
+   "crc32": 3087811910,
+   "compressed_size": 3257577
+  },
+  "original_aligned/train/good/1626.jpg": {
+   "crc32": 3341992012,
+   "compressed_size": 2819995
+  },
+  "original_aligned/train/good/1630.jpg": {
+   "crc32": 1046533871,
+   "compressed_size": 3051861
+  },
+  "original_aligned/train/good/1645.jpg": {
+   "crc32": 2189338695,
+   "compressed_size": 3183021
+  },
+  "original_aligned/train/good/1649.jpg": {
+   "crc32": 2980703241,
+   "compressed_size": 2862614
+  },
+  "original_aligned/train/good/1650.jpg": {
+   "crc32": 3050180572,
+   "compressed_size": 3640651
+  },
+  "original_aligned/train/good/1657.jpg": {
+   "crc32": 1081948300,
+   "compressed_size": 3750420
+  },
+  "original_aligned/train/good/1671.jpg": {
+   "crc32": 183461663,
+   "compressed_size": 3312800
+  },
+  "original_aligned/train/good/1679.jpg": {
+   "crc32": 2523243019,
+   "compressed_size": 3711766
+  }
+ }
+}
