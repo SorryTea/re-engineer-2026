@@ -55,7 +55,7 @@ def test_global_brightness_shift_is_compensated() -> None:
 def test_localized_edit_inside_valid_region_is_flagged() -> None:
     ref = _base_image()
     qry = ref.copy()
-    cv2.rectangle(qry, (160, 60), (200, 110), (10, 10, 10), thickness=-1)
+    cv2.rectangle(qry, (160, 60), (200, 110), (255, 255, 255), thickness=-1)
     r = detect_change(ref, qry, _full_valid_mask())
     assert r.decision == DECISION_DEFECT, r.reason
     ys, xs = np.where(r.change_mask > 0)
@@ -76,7 +76,7 @@ def test_edit_outside_valid_region_is_ignored() -> None:
 def test_empty_valid_mask_is_uncertain() -> None:
     ref = _base_image()
     qry = ref.copy()
-    cv2.rectangle(qry, (160, 60), (200, 110), (10, 10, 10), thickness=-1)
+    cv2.rectangle(qry, (160, 60), (200, 110), (255, 255, 255), thickness=-1)
     empty = np.zeros((H, W), dtype=np.uint8)
     r = detect_change(ref, qry, empty)
     assert r.decision == DECISION_UNCERTAIN
@@ -96,6 +96,27 @@ def test_mismatched_shapes_raise() -> None:
     bad = img[:, :100]
     with pytest.raises(ValueError):
         detect_change(img, bad, _full_valid_mask())
+
+
+def test_low_contrast_edit_decision_depends_only_on_peak_floor() -> None:
+    """A dim defect (peak residual ~110) must be no_defect at the default floor
+    (140), yet still flip to defect when the peak floor is disabled. The change
+    mask itself must be identical in both runs."""
+    ref = _base_image()
+    qry = ref.copy()
+    cv2.rectangle(qry, (160, 60), (200, 110), (40, 40, 40), thickness=-1)
+    valid = _full_valid_mask()
+
+    default = detect_change(ref, qry, valid)
+    assert default.decision == DECISION_NO_DEFECT, default.reason
+    assert default.changed_area_px > 0, "mask generation must be unchanged"
+
+    no_floor = detect_change(ref, qry, valid, top_peak_residual=0)
+    assert no_floor.decision == DECISION_DEFECT, no_floor.reason
+
+    assert np.array_equal(default.change_mask, no_floor.change_mask), (
+        "peak floor must change the decision only, not the generated mask"
+    )
 
 
 DATASET = DATA_DIR  # team-standard dataset location, see roi/io.py

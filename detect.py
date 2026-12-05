@@ -115,6 +115,7 @@ def detect_change(
     grad_component_min: float = 12.0,
     decision_area_ratio: float = 0.0,
     top_component_ratio: float = 0.002,
+    top_peak_residual: int = 140,
 ) -> DetectionResult:
     """Detect physical changes between an aligned reference and a query.
 
@@ -148,6 +149,11 @@ def detect_change(
     top_component_ratio : Minimum (largest_component_area / scoring_area) to
         declare a defect. Distinguishes a compact structural change from a halo
         of small residuals.
+    top_peak_residual : Minimum peak intensity residual (0-255) inside the
+        largest kept component to declare a defect. High-contrast changes
+        (missing dark parts on a bright substrate or vice-versa) produce
+        residual peaks well above the threshold; smooth illumination residuals
+        stay close to it. Set to 0 to disable.
     """
     if reference.shape[:2] != query.shape[:2]:
         raise ValueError(
@@ -227,37 +233,41 @@ def detect_change(
     cleaned = np.zeros_like(raw)
     kept_area = 0
     top_area = 0
+    top_peak = 0
     for i in range(1, num):
         area = int(stats[i, cv2.CC_STAT_AREA])
         if area < min_component_area:
             continue
-        if gdiff is not None:
-            comp = labels == i
-            if float(np.median(gdiff[comp])) < grad_component_min:
-                continue
-        cleaned[labels == i] = 255
+        comp = labels == i
+        if gdiff is not None and float(np.median(gdiff[comp])) < grad_component_min:
+            continue
+        cleaned[comp] = 255
         kept_area += area
         if area > top_area:
             top_area = area
+            top_peak = int(diff_u8[comp].max())
 
     scoring_area = int((scoring > 0).sum())
     ratio_den = max(scoring_area, 1)
     area_ratio = kept_area / ratio_den
     top_ratio = top_area / ratio_den
-    if area_ratio >= decision_area_ratio and top_ratio >= top_component_ratio:
+    if (
+        area_ratio >= decision_area_ratio
+        and top_ratio >= top_component_ratio
+        and top_peak >= top_peak_residual
+    ):
         decision = DECISION_DEFECT
         reason = (
-            f"{kept_area} px kept, top_comp={top_area} "
+            f"{kept_area} px kept, top_comp={top_area} peak={top_peak} "
             f"(area_ratio={area_ratio:.4f}, top_ratio={top_ratio:.4f}, "
             f"threshold={threshold:.1f})"
         )
     else:
         decision = DECISION_NO_DEFECT
         reason = (
-            f"{kept_area} px kept, top_comp={top_area} "
-            f"(area_ratio={area_ratio:.4f} < {decision_area_ratio} "
-            f"or top_ratio={top_ratio:.4f} < {top_component_ratio}; "
-            f"threshold={threshold:.1f})"
+            f"{kept_area} px kept, top_comp={top_area} peak={top_peak} "
+            f"(area_ratio={area_ratio:.4f}, top_ratio={top_ratio:.4f}, "
+            f"peak_floor={top_peak_residual}, threshold={threshold:.1f})"
         )
 
     return DetectionResult(
