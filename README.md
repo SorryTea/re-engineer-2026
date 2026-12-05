@@ -94,7 +94,8 @@ a nagłówek pokazuje decyzję i status.
 |---|---|
 | `roi/contracts.py` | wspólny format: typy wyników etapów, walidacja masek |
 | `roi/align.py` | wyrównanie referencji do `query` i maska porównywalności (rola 1) |
-| `roi/detect.py`, `detect.py` | wykrywanie zmian fizycznych (rola 2) |
+| `roi/detect.py` | wykrywanie zmian fizycznych (rola 2) |
+| `align.py`, `detect.py` | samodzielne narzędzia CLI do debugowania etapów 1 i 2; logika jest w `roi/` |
 | `roi/io.py` | wczytywanie `inputs.json` i obrazów, zapis masek i `results.json` |
 | `roi/pipeline.py` | przebieg po parach, obsługa błędów |
 | `roi/visualize.py`, `roi/gallery.py` | nakładki i galeria HTML |
