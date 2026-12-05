@@ -143,6 +143,70 @@ Pola wpisu w `results.json` (nazwy wspólne z `ground_truth.json` są takie same
 Na `overlay.jpg` zmiany są zaznaczone na czerwono, obszar wykluczony jest przyciemniony,
 a nagłówek pokazuje decyzję i status.
 
+## Ocena
+
+```sh
+uv run --locked python main.py          # najpierw wyniki -> outputs/
+uv run --locked python evaluate_new.py  # potem metryki względem ground_truth.json
+```
+
+`evaluate_new.py` liczy IoU i F1 maski zmian wyłącznie tam, gdzie `valid_mask` z ground truth
+ma 255, trafność decyzji `has_change` oraz podział na kategorie. Para bez zmiany z pustą maską
+liczy się jako IoU = F1 = 1.
+
+## Wyniki na 16 parach publicznych
+
+Pełny przebieg na CPU trwa około 45 s (2–4 s na parę). Liczby dla aktualnego `main`:
+
+| Miara | Wartość |
+|---|---|
+| IoU maski porównywalności (wyrównanie i przesłonięcia) | **0,990** |
+| Trafność decyzji `has_change` | **0,75** (12/16) |
+| F1 decyzji `has_change` | 0,82 |
+| Średnie F1 / IoU maski zmian | **0,231** / 0,210 |
+| F1 / IoU maski zmian liczone łącznie po pikselach | 0,057 / 0,030 |
+
+| Kategoria | Decyzje | Średnie F1 maski |
+|---|---|---|
+| `physical_change` | 4/4 | 0,071 |
+| `physical_and_apparent` | 3/4 | 0,074 |
+| `apparent_change` | 3/4 | 0,750 |
+| `limited_visibility` | 2/4 | 0,029 |
+
+Przykłady do demo (nakładki w `outputs/<id>/overlay.jpg`, galeria w `outputs/index.html`):
+
+| Przypadek | Para | Co pokazuje |
+|---|---|---|
+| Rzeczywista zmiana | `roi_p_001` | decyzja „zmiana”; wszystkie 4 zmienione elementy częściowo oznaczone, cienki przewód pominięty |
+| Zmiana pozorna | `roi_p_003` | inny kąt i oświetlenie, decyzja „brak zmiany”, pusta maska |
+| Ograniczona widoczność | `roi_p_012` | szare przesłonięcie wyłączone z `valid_mask`, decyzja „zmiana”, 3 z 4 elementów częściowo oznaczone |
+| Błąd (do omówienia) | `roi_p_005` | przesłonięcie bez zmiany, ale fałszywy alarm na krawędziach elementów |
+
+**Ograniczenia.** Wyrównanie jest praktycznie rozwiązane, słabym punktem jest detekcja.
+Zdjęcia `reference` i `query` to różne fotografie, więc wysokie elementy (złącza, kondensatory,
+radiator) przesuwają się przez paralaksę, a boki i cienie układów scalonych wyglądają inaczej.
+Detektor oznacza te miejsca jako zmianę: w parach ze zmianą około 95% oznaczonych pikseli to
+fałszywe alarmy. Decyzja na poziomie pary jest lepsza niż maska, bo wymaga dużego komponentu
+z silną różnicą jasności. Kolejne kroki: porównanie z tolerancją przesunięcia (najlepsze
+dopasowanie w małym sąsiedztwie), cechy odporne na oświetlenie i dobór progów na dodatkowych
+parach z `roi/datasets/` zamiast na 16 parach testowych.
+
+## Dane jury
+
+Wystarczy wskazać inny `inputs.json`; potok działa offline, bez GPU i bez sieci:
+
+```sh
+uv run --locked python main.py --inputs <katalog_jury>/inputs.json --out outputs-jury
+```
+
+## Źródło danych i licencja
+
+Pary pochodzą ze zbioru **MPI-PCB**: Diulhio Candido de Oliveira, Bogdan Tomoyuki Nassu,
+Marco Aurelio Wehrmeister (2023), [doi:10.5281/zenodo.8213098](https://doi.org/10.5281/zenodo.8213098),
+artykuł [doi:10.3390/s23031353](https://doi.org/10.3390/s23031353), licencja
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Organizatorzy wybrali pary, zmienili
+rozdzielczość, zbinaryzowali maski i dodali syntetyczne homografie, oświetlenie i przesłonięcia.
+
 ## Struktura kodu
 
 | Plik | Odpowiedzialność |
