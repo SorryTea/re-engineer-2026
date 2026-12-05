@@ -49,6 +49,8 @@ def test_entry_point_runs_pipeline_and_writes_results(tmp_path: Path) -> None:
     records = json.loads((out_dir / "results.json").read_text(encoding="utf-8"))
     assert [record["id"] for record in records] == ["roi_p_001"]
     assert (out_dir / "roi_p_001" / "change_mask.png").is_file()
+    assert (out_dir / "roi_p_001" / "overlay.jpg").is_file()
+    assert (out_dir / "index.html").is_file()
     assert "roi_p_001" in result.stdout
 
 
