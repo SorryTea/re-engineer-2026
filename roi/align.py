@@ -6,9 +6,10 @@ Implements ``roi.contracts.Aligner``. Pipeline:
 2. SIFT keypoints on a downscaled copy, RootSIFT descriptors, ratio test and mutual check;
 3. homography reference -> query with MAGSAC (``cv2.USAC_MAGSAC``);
 4. optional coarse-to-fine ECC refinement on gradient images, kept only if it lines up better;
-5. ``valid_mask`` = warped reference footprint minus query black borders and flat gray
+5. local colour matching to the query and a capped optical-flow refinement for parallax;
+6. ``valid_mask`` = warped reference footprint minus query black borders and flat gray
    occluder rectangles;
-6. status from inlier count/ratio, reprojection error and homography sanity checks.
+7. status from inlier count/ratio, reprojection error and homography sanity checks.
 """
 
 from __future__ import annotations
@@ -30,6 +31,12 @@ MIN_INLIER_RATIO_OK = 0.25
 MAX_REPROJ_OK = 2.5  # px, median reprojection error of inliers
 OCCL_MIN_AREA = 0.015  # occluder must cover at least this fraction of the query
 OCCL_PAD = 4  # px added around a detected occluder
+COLOR_MATCH = True  # match local colour/brightness of aligned_ref to the query
+COLOR_SIGMA = 40.0  # px, size of the neighbourhood used for local colour matching
+COLOR_GAIN_RANGE = (0.3, 3.0)  # clamp on the local contrast gain
+LOCAL_FLOW = True  # remove residual local misalignment (parallax) with optical flow
+FLOW_SMOOTH = 2.0  # px, Gaussian smoothing of the flow field
+FLOW_MAX_PX = 24.0  # px, cap on the local correction
 
 
 def _prep_gray(img: np.ndarray) -> np.ndarray:
@@ -178,6 +185,56 @@ def _flat_occluders(qry: np.ndarray) -> np.ndarray:
     return out
 
 
+def _masked_blur(x: np.ndarray, weight: np.ndarray, sigma: float) -> np.ndarray:
+    num = cv2.GaussianBlur(x * weight, (0, 0), sigma)
+    den = cv2.GaussianBlur(weight, (0, 0), sigma)
+    return num / np.maximum(den, 1e-3)
+
+
+def _match_colors(aligned: np.ndarray, query: np.ndarray, valid: np.ndarray) -> np.ndarray:
+    """Match local mean and contrast of every channel of ``aligned`` to the query.
+
+    Statistics are taken over a Gaussian neighbourhood of ``COLOR_SIGMA`` px inside the
+    valid region, so smooth lighting changes (tint, gain, broad highlights) are removed
+    while small objects, which are much smaller than the neighbourhood, stay visible.
+    """
+    weight = (valid > 0).astype(np.float32)
+    out = np.empty(aligned.shape, np.float32)
+    lo, hi = COLOR_GAIN_RANGE
+    for c in range(3):
+        x = aligned[..., c].astype(np.float32)
+        y = query[..., c].astype(np.float32)
+        mx = _masked_blur(x, weight, COLOR_SIGMA)
+        my = _masked_blur(y, weight, COLOR_SIGMA)
+        sx = np.sqrt(np.maximum(_masked_blur(x * x, weight, COLOR_SIGMA) - mx * mx, 1.0))
+        sy = np.sqrt(np.maximum(_masked_blur(y * y, weight, COLOR_SIGMA) - my * my, 1.0))
+        out[..., c] = (x - mx) * np.clip(sy / sx, lo, hi) + my
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
+def _refine_local(aligned: np.ndarray, query: np.ndarray) -> tuple[np.ndarray, float]:
+    """Warp ``aligned`` by a smoothed, capped DIS optical flow towards the query.
+
+    The homography fits one plane; tall components and board bending leave a few pixels
+    of local shift. Returns the refined image and the median correction in pixels.
+    """
+    clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
+    ga = clahe.apply(cv2.cvtColor(aligned, cv2.COLOR_BGR2GRAY))
+    gq = clahe.apply(cv2.cvtColor(query, cv2.COLOR_BGR2GRAY))
+    dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+    flow = dis.calc(gq, ga, None)  # for every query pixel: where to sample in aligned
+    for i in (0, 1):
+        flow[..., i] = cv2.GaussianBlur(cv2.medianBlur(flow[..., i], 5), (0, 0), FLOW_SMOOTH)
+    mag = np.linalg.norm(flow, axis=2)
+    flow *= np.minimum(1.0, FLOW_MAX_PX / np.maximum(mag, 1e-6))[..., None]
+    h, w = ga.shape
+    xx, yy = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
+    refined = cv2.remap(
+        aligned, xx + flow[..., 0], yy + flow[..., 1], cv2.INTER_LINEAR, cv2.BORDER_REPLICATE
+    )
+    return refined, float(np.median(np.minimum(mag, FLOW_MAX_PX)))
+
+
 def align_with_details(reference: np.ndarray, query: np.ndarray) -> tuple[AlignmentResult, dict]:
     """Like :func:`align`, plus a JSON-serialisable dict of diagnostics."""
     ref, qry = reference, query
@@ -239,6 +296,12 @@ def align_with_details(reference: np.ndarray, query: np.ndarray) -> tuple[Alignm
     valid = foot.copy()
     valid[border > 0] = 0
     valid[occl > 0] = 0
+    if sane and COLOR_MATCH:
+        aligned = _match_colors(aligned, qry, valid)
+    if sane and LOCAL_FLOW:
+        aligned, flow_px = _refine_local(aligned, qry)
+        status.update(local_flow_median_px=round(flow_px, 2))
+    aligned[foot == 0] = 0
     status.update(
         valid_fraction=round(float((valid > 0).mean()), 4),
         occluder_fraction=round(float((occl > 0).mean()), 4),
