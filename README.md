@@ -29,6 +29,60 @@ raz, jako `DATA_DIR` w `roi/io.py`, a skrypty i testy importują tę stałą zam
 własne ścieżki. Ścieżki obrazów w `inputs.json` są liczone względem
 tego pliku, więc dowolny inny zbiór (np. pary jury) wystarczy wskazać opcją `--inputs`.
 
+## Dodatkowe dane: MPI-PCB z Zenodo
+
+16 par z hackathonu to za mało, żeby dobierać progi i uczciwie oceniać wynik. Osobna
+komenda `python -m roi.datasets` przygotowuje dodatkowe pary z pełnego zbioru
+[MPI-PCB](https://zenodo.org/records/8213098) (źródło naszych par) i zapisuje je jako zwykłe
+`inputs.json` + `ground_truth.json`. **`main.py` zostaje w pełni offline**: ten sam potok i ta
+sama galeria działają na przygotowanych parach, na naszych 16 parach i na danych jury.
+Nic nie jest trenowane, to wyłącznie dane do kalibracji i walidacji.
+
+```sh
+uv run python -m roi.datasets probe                     # czy Zenodo zwraca 206 na Range? rozmiar, próbka
+uv run python -m roi.datasets manifest                  # plan par -> datasets/mpi_pcb_manifest.json
+uv run python -m roi.datasets build --limit 1           # pobiera tylko pliki 1 pary na podział
+uv run python -m roi.datasets build --limit 1 --offline # to samo z cache, bez sieci: ten sam digest
+uv run python -m roi.datasets build                     # wszystkie pary z manifestu
+```
+
+- **Bez pobierania całego archiwum.** `original_aligned.zip` ma 5,5 GB. Komenda czyta katalog
+  zipa i tylko potrzebne pliki zapytaniami HTTP Range; działa to wyłącznie wtedy, gdy serwer
+  odpowiada `206 Partial Content`, co sprawdza `probe`. Pełne pobranie jest możliwe tylko
+  jawnie: `download --full` (potem `--archive <ścieżka>`).
+- **Cache.** Pobrane pliki i wygenerowane pary są w `ROI_DATA_CACHE` (domyślnie
+  `%LOCALAPPDATA%\roi-datasets` na Windows, `~/.cache/roi-datasets` gdzie indziej), poza
+  repozytorium i OneDrive. Pliki z cache są sprawdzane sumą CRC-32 z manifestu.
+- **Manifest** (`datasets/mpi_pcb_manifest.json`, mały, trzymany w repozytorium): dla każdej
+  pary id, ścieżki reference, query i maski wewnątrz archiwum, podział, scenariusz i seed.
+  To samo zdjęcie źródłowe nigdy nie trafia do dwóch podziałów, nawet w różnych parach.
+  Zdjęcia podobne do naszych 16 par są wykluczane.
+- **Powtarzalność.** `build` zapisuje `digest.txt` (SHA-256 wszystkich plików). Ten sam manifest
+  zbudowany online i potem `--offline` musi dać ten sam digest.
+
+| Podział | Źródło | Do czego |
+|---|---|---|
+| `calibration` | MPI-PCB, ~70% zdjęć | dobór progów |
+| `validation` | MPI-PCB, ~30% zdjęć | jeden przebieg zamrożonej konfiguracji |
+| `test` | 16 par z `REalityOrIlusion/` | tylko raport końcowy, bez strojenia |
+
+**Co dokładnie sprawdzamy.** Zdjęcia w `original_aligned.zip` są już wyrównane przez autorów.
+`build --geometry aligned` nie zmienia geometrii, więc mierzy samą detekcję na tych samych
+fragmentach (np. OpenCV kontra OpenCV + MobileNet). `--geometry warped` (domyślnie) dodaje
+losową homografię jak u organizatorów i mierzy cały potok razem z wyrównaniem, ale to
+syntetyczne zniekształcenia, a nie prawdziwe niewyrównane zdjęcia. Do oceny wyrównania na
+prawdziwych zdjęciach potrzebny byłby `original.zip` (7,7 GB) z niewyrównanymi kadrami.
+
+Na `query` nakładane są zmiany pozorne jak w danych organizatorów: jasność, gamma, odcień,
+gradient oświetlenia, odblaski, rozmycie, szum i szare przesłonięcia (wykluczone z
+`valid_mask`). Scenariusze `mild`, `apparent`, `occluded` dają kategorie
+`physical_change`, `apparent_change`, `physical_and_apparent`, `limited_visibility`.
+Podział uruchamia się zwykłym potokiem (PowerShell):
+
+```sh
+uv run python main.py --inputs "$env:LOCALAPPDATA\roi-datasets\pairs\warped\calibration\inputs.json" --out outputs-cal
+```
+
 ## Uruchomienie potoku
 
 ```sh
@@ -100,6 +154,7 @@ a nagłówek pokazuje decyzję i status.
 | `roi/pipeline.py` | przebieg po parach, obsługa błędów |
 | `roi/visualize.py`, `roi/gallery.py` | nakładki i galeria HTML |
 | `roi/oracle.py`, `roi/stubs.py` | zastępcze etapy do rozwoju i testów |
+| `roi/datasets/` | dodatkowe pary z MPI-PCB: Zenodo API, odczyt Range, manifest, generator |
 | `main.py` | jedno polecenie uruchamiające cały potok |
 
 Nowy etap podłącza się przez sygnatury z `roi/contracts.py`:
