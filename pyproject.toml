@@ -9,6 +9,17 @@ dependencies = [
     "opencv-python-headless>=5.1.0.95",
 ]
 
+[project.optional-dependencies]
+# Optional CPU-only candidate verifier (roi.verify). Enables torchvision's
+# MobileNetV3-Small as a frozen feature extractor. Install with:
+#   uv sync --extra verify
+# The core pipeline runs without it; the verifier reports "unavailable"
+# cleanly when torchvision is missing.
+verify = [
+    "torch>=2.6,<3",
+    "torchvision>=0.21,<1",
+]
+
 [dependency-groups]
 dev = [
     "pre-commit>=4.4,<5",

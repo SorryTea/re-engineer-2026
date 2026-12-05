@@ -38,6 +38,23 @@ DECISION_NO_DEFECT: Decision = "no_defect"
 DECISION_UNCERTAIN: Decision = "uncertain"
 
 
+@dataclass(frozen=True)
+class Candidate:
+    """One retained connected component surfaced to downstream verifiers.
+
+    ``bbox`` is ``(x, y, w, h)`` in query coordinates. ``area`` is the component
+    area in pixels. ``coverage`` is ``area / scoring_area`` (the eroded valid
+    region used for thresholding), suitable as a coarse "comparable support"
+    score. ``peak`` is the maximum blurred intensity residual inside the
+    component.
+    """
+
+    bbox: tuple[int, int, int, int]
+    area: int
+    coverage: float
+    peak: int
+
+
 @dataclass
 class ChangeReport:
     decision: Decision
@@ -45,6 +62,7 @@ class ChangeReport:
     changed_area_px: int
     valid_area_px: int
     reason: str
+    candidates: tuple[Candidate, ...] = ()
 
     def to_json(self) -> dict:
         d = asdict(self)
@@ -235,6 +253,9 @@ def detect_change(
     kept_area = 0
     top_area = 0
     top_peak = 0
+    scoring_area = int((scoring > 0).sum())
+    ratio_den = max(scoring_area, 1)
+    candidates: list[Candidate] = []
     for i in range(1, num):
         area = int(stats[i, cv2.CC_STAT_AREA])
         if area < min_component_area:
@@ -244,12 +265,24 @@ def detect_change(
             continue
         cleaned[comp] = 255
         kept_area += area
+        peak = int(diff_u8[comp].max())
+        candidates.append(
+            Candidate(
+                bbox=(
+                    int(stats[i, cv2.CC_STAT_LEFT]),
+                    int(stats[i, cv2.CC_STAT_TOP]),
+                    int(stats[i, cv2.CC_STAT_WIDTH]),
+                    int(stats[i, cv2.CC_STAT_HEIGHT]),
+                ),
+                area=area,
+                coverage=area / ratio_den,
+                peak=peak,
+            )
+        )
         if area > top_area:
             top_area = area
-            top_peak = int(diff_u8[comp].max())
-
-    scoring_area = int((scoring > 0).sum())
-    ratio_den = max(scoring_area, 1)
+            top_peak = peak
+    candidates.sort(key=lambda c: -c.area)
     area_ratio = kept_area / ratio_den
     top_ratio = top_area / ratio_den
     if (
@@ -277,6 +310,7 @@ def detect_change(
         changed_area_px=kept_area,
         valid_area_px=valid_area,
         reason=reason,
+        candidates=tuple(candidates),
     )
 
 
