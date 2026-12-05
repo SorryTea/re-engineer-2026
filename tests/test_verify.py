@@ -10,7 +10,7 @@ from __future__ import annotations
 import cv2
 import numpy as np
 
-from detect import Candidate, detect_change
+from roi.detect import Candidate, detect_change
 from roi.verify import (
     coverage_in,
     is_available,

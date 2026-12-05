@@ -1,13 +1,16 @@
 """Evaluation script for physical change detection masks.
 
-The module loads image pairs from ``inputs.json``, reads binary masks for
-predicted changes, ground-truth changes, and comparability (``valid_mask``,
-where active pixels mark comparable regions and zero pixels mark excluded
-areas), and evaluates detection quality strictly within valid regions.
+The module loads image pairs from ``inputs.json`` (using ``DATA_DIR`` from
+``roi.io`` by default), locates generated masks in ``outputs/``
+(``outputs/<id>/change_mask.png`` and ``outputs/<id>/valid_mask.png``), reads
+binary masks for predicted changes, ground-truth changes, and comparability
+(``valid_mask``, where active pixels mark comparable regions and zero pixels mark
+excluded areas), and evaluates detection quality strictly within valid regions.
 
 Pipeline overview:
 1. Parse ``inputs.json`` and resolve pair paths (``id``, ``reference``,
-   ``query``, and optional mask paths).
+   ``query``, and optional mask paths), selecting pairs available in ``outputs/``
+   or passed via ``--ids``.
 2. Load grayscale masks and binarize them with threshold greater than 127 into
    ``{0, 1}`` ``uint8`` NumPy arrays, verifying spatial dimensions against
    the corresponding ``query`` image.
@@ -29,6 +32,11 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+
+try:
+    from roi.io import DATA_DIR as DEFAULT_DATA_DIR
+except ImportError:
+    DEFAULT_DATA_DIR = Path("REalityOrIlusion")
 
 
 def load_pairs(inputs_path: Path) -> list[dict]:
@@ -72,33 +80,95 @@ def _infer_dataset_root(query_path: Path) -> Path:
     return query_path.parent.parent
 
 
+def find_pred_mask_path(pair_id: str, pred_root: Path, pair: dict | None = None) -> Path:
+    """Znajduje plik maski zmian dla danego ID w katalogu outputs."""
+    if pair and "pred_mask" in pair:
+        return pair["pred_mask"]
+
+    candidates = [
+        pred_root / pair_id / "change_mask.png",
+        pred_root / f"{pair_id}_change.png",
+        pred_root / f"{pair_id}.png",
+    ]
+    return next((candidate for candidate in candidates if candidate.exists()), candidates[0])
+
+
 def resolve_pair_mask_paths(
     pair: dict,
     gt_dir: Path | None,
     pred_dir: Path | None,
 ) -> tuple[Path, Path, Path]:
-    """Wyznacza ścieżki do change_mask (GT), valid_mask (GT) oraz pred_mask z detect.py."""
+    """Wyznacza ścieżki do change_mask (GT), valid_mask oraz pred_mask z outputs."""
     pair_id = pair["id"]
     dataset_root = _infer_dataset_root(pair["query"])
 
-    gt_root = gt_dir if gt_dir is not None else dataset_root / "ground_truth"
-    change_path = pair.get("change_mask") or (gt_root / pair_id / "change_mask.png")
-    valid_path = pair.get("valid_mask") or (gt_root / pair_id / "valid_mask.png")
-
-    if "pred_mask" in pair:
-        pred_path = pair["pred_mask"]
+    if gt_dir is not None:
+        gt_root = gt_dir
+    elif (dataset_root / "ground_truth").exists():
+        gt_root = dataset_root / "ground_truth"
     else:
-        pred_root = pred_dir if pred_dir is not None else Path("outputs")
-        candidate_change = pred_root / f"{pair_id}_change.png"
-        candidate_plain = pred_root / f"{pair_id}.png"
-        if candidate_change.exists():
-            pred_path = candidate_change
-        elif candidate_plain.exists():
-            pred_path = candidate_plain
-        else:
-            pred_path = candidate_change
+        gt_root = dataset_root
 
+    pred_root = pred_dir if pred_dir is not None else Path("outputs")
+
+    change_path = pair.get("change_mask") or (gt_root / pair_id / "change_mask.png")
+
+    if "valid_mask" in pair:
+        valid_path = pair["valid_mask"]
+    else:
+        gt_valid_candidate = gt_root / pair_id / "valid_mask.png"
+        out_valid_candidate = pred_root / pair_id / "valid_mask.png"
+        if gt_valid_candidate.exists():
+            valid_path = gt_valid_candidate
+        elif out_valid_candidate.exists():
+            valid_path = out_valid_candidate
+        else:
+            valid_path = gt_valid_candidate
+
+    pred_path = find_pred_mask_path(pair_id, pred_root, pair)
     return change_path, valid_path, pred_path
+
+
+def iter_output_pairs(
+    pairs: list[dict],
+    pred_dir: Path | None,
+    ids: list[str] | None = None,
+    strict_missing: bool = False,
+) -> list[dict]:
+    """Zwraca pary w kolejności występowania masek w katalogu outputs."""
+    pred_root = pred_dir if pred_dir is not None else Path("outputs")
+    by_id = {pair["id"]: pair for pair in pairs}
+
+    if ids:
+        ordered_ids = ids
+    else:
+        ordered_ids = []
+        if pred_root.exists():
+            for sub in sorted(pred_root.iterdir(), key=lambda p: p.name.lower()):
+                if sub.is_dir() and (sub / "change_mask.png").exists() and sub.name in by_id:
+                    ordered_ids.append(sub.name)
+            if not ordered_ids:
+                for png in sorted(pred_root.glob("*.png"), key=lambda p: p.name.lower()):
+                    stem = png.stem
+                    matched_id = stem[:-7] if stem.endswith("_change") else stem
+                    if matched_id in by_id and matched_id not in ordered_ids:
+                        ordered_ids.append(matched_id)
+
+        # Jeśli w outputs nie znaleziono nic po skanowaniu, użyj wszystkich par z inputs.json
+        if not ordered_ids and not strict_missing:
+            ordered_ids = [pair["id"] for pair in pairs]
+
+    selected: list[dict] = []
+    for pair_id in ordered_ids:
+        if pair_id not in by_id:
+            raise KeyError(f"Nie znaleziono id '{pair_id}' w pliku inputs.json")
+        pair = by_id[pair_id]
+        pred_path = find_pred_mask_path(pair_id, pred_root, pair)
+        if strict_missing and not pred_path.exists():
+            raise FileNotFoundError(f"Brak maski predykcji dla {pair_id}: {pred_path}")
+        if pred_path.exists() or strict_missing:
+            selected.append(pair)
+    return selected
 
 
 def compute_pair_metrics(
@@ -212,8 +282,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--inputs",
         type=Path,
-        default=Path(r"C:\Users\mateo\Downloads\REalityOrIlusion\REalityOrIlusion\inputs.json"),
-        help="Ścieżka do pliku inputs.json",
+        default=DEFAULT_DATA_DIR / "inputs.json",
+        help="Ścieżka do pliku inputs.json (domyślnie DATA_DIR / inputs.json)",
     )
     parser.add_argument(
         "--gt-dir",
@@ -225,18 +295,37 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "--out",
         "--pred-dir",
+        dest="pred_dir",
         type=Path,
         default=Path("outputs"),
-        help="Katalog z maskami predykcji z detect.py (<pred-dir>/<id>_change.png)",
+        help="Katalog z wynikami z potoku (<out>/<id>/change_mask.png)",
+    )
+    parser.add_argument(
+        "--ids",
+        nargs="*",
+        default=None,
+        help="Opcjonalna lista identyfikatorów par do oceny (np. roi_p_001 roi_p_005)",
+    )
+    parser.add_argument(
+        "--strict-missing",
+        action="store_true",
+        help="Zgłoś błąd, jeśli dla wybranego ID brakuje maski w katalogu wyjściowym.",
     )
     return parser.parse_args()
 
 
 if __name__ == "__main__":
     args = parse_args()
-    pairs = load_pairs(args.inputs)
-    per_pair, summary = evaluate_dataset(pairs, gt_dir=args.gt_dir, pred_dir=args.pred_dir)
+    all_pairs = load_pairs(args.inputs)
+    selected_pairs = iter_output_pairs(
+        all_pairs,
+        pred_dir=args.pred_dir,
+        ids=args.ids,
+        strict_missing=args.strict_missing,
+    )
+    per_pair, summary = evaluate_dataset(selected_pairs, gt_dir=args.gt_dir, pred_dir=args.pred_dir)
 
     for row in per_pair:
         print(

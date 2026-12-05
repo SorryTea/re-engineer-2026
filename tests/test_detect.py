@@ -11,7 +11,7 @@ import cv2
 import numpy as np
 import pytest
 
-from detect import (
+from roi.detect import (
     DECISION_DEFECT,
     DECISION_NO_DEFECT,
     DECISION_UNCERTAIN,

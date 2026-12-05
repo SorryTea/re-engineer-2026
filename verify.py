@@ -42,7 +42,7 @@ from roi.verify import (
 )
 
 try:
-    from detect import detect_change
+    from roi.detect import detect_change
 except ImportError as exc:  # pragma: no cover
     raise SystemExit(f"cannot import detector: {exc}") from None
 
