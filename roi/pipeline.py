@@ -6,6 +6,10 @@ the ground-truth oracle, plug in the same way as the real modules.
 Failure policy (provisional until the team confirms it): when a pair raises or the
 aligner reports ``FAILED``, both masks are written as all-zero, ``has_change`` is
 ``False`` and the status is ``failed``. One broken pair never stops the batch.
+
+Decision policy: the saved change mask always agrees with ``has_change``. When the
+detector decides "no change", the change mask is written as all-zero and the score
+is 0, whatever pixels the detector marked, so a mask-based score never counts them.
 """
 
 import logging
@@ -63,7 +67,10 @@ def _process(pair: PairInput, out_dir: Path, aligner: Aligner, detector: Detecto
         return _empty_record(pair, out_dir, shape, alignment.reason or "alignment failed")
 
     detection = detector(alignment.aligned_reference, query, alignment.valid_mask)
-    change_mask = _clip_with_warning(pair.id, detection.change_mask, alignment.valid_mask)
+    if detection.has_change:
+        change_mask = _clip_with_warning(pair.id, detection.change_mask, alignment.valid_mask)
+    else:
+        change_mask = np.full(shape, MASK_OFF, dtype=np.uint8)
     change_rel, valid_rel = save_pair_masks(
         out_dir, pair.id, change_mask, alignment.valid_mask, shape
     )
@@ -71,7 +78,7 @@ def _process(pair: PairInput, out_dir: Path, aligner: Aligner, detector: Detecto
         id=pair.id,
         has_change=detection.has_change,
         status=alignment.status,
-        score=detection.score,
+        score=detection.score if detection.has_change else 0.0,
         change_mask=change_rel,
         valid_mask=valid_rel,
         reason=alignment.reason,
