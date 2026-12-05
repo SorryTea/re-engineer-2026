@@ -77,8 +77,11 @@ class _Decoding:
         return _decode(self.read_bytes(key), flags, key)
 
     def read_mask(self, key: str) -> np.ndarray:
+        # MPI-PCB source defect annotations encode the defect as BLACK; invert to our
+        # project convention (defect=255, background=0). Thresholding also absorbs
+        # JPEG compression noise.
         mask = _decode(self.read_bytes(key), cv2.IMREAD_GRAYSCALE, key)
-        return np.where(mask > 127, 255, 0).astype(np.uint8)  # source masks may be JPEG
+        return np.where(mask < 128, 255, 0).astype(np.uint8)
 
 
 class ArchiveStore(_Decoding):

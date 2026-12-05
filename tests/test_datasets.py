@@ -82,7 +82,8 @@ def make_archive(path: Path) -> Path:
         for i in range(4):
             img, mask = with_defect(100 + i)
             zf.writestr(f"MPI/test/fraud/{i:03d}.png", png(img))
-            zf.writestr(f"MPI/ground_truth/fraud/{i:03d}_mask.png", png(mask))
+            # MPI-PCB source masks encode the defect as BLACK on a white background.
+            zf.writestr(f"MPI/ground_truth/fraud/{i:03d}_mask.png", png(255 - mask))
         zf.writestr("__MACOSX/MPI/._junk.png", b"junk")
     return path
 
@@ -323,6 +324,22 @@ def test_index_matches_mask_naming_variants(image: str, masks: list[str], expect
     (source,) = sources
     assert source.kind == DEFECT
     assert source.mask_key.endswith("/" + expected)
+
+
+def test_read_mask_inverts_mpi_pcb_black_defect(tmp_path: Path) -> None:
+    folder = tmp_path / "mpi"
+    (folder / "ground_truth" / "fraud").mkdir(parents=True)
+    source = np.full((40, 60), 255, np.uint8)
+    source[10:20, 15:25] = 0  # black defect blob on a white background
+    key = "ground_truth/fraud/000_mask.png"
+    (folder / key).write_bytes(png(source))
+    with ArchiveStore(folder) as store:
+        decoded = store.read_mask(key)
+    expected = np.zeros_like(source)
+    expected[10:20, 15:25] = 255
+    assert decoded.dtype == np.uint8
+    assert set(np.unique(decoded).tolist()) <= {0, 255}
+    assert np.array_equal(decoded, expected)
 
 
 def test_zip_and_folder_stores_agree(archive: Path, tmp_path: Path) -> None:

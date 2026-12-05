@@ -15,4 +15,4 @@ Otwórz: `outputs/index.html` (zapas: `demo_backup/gallery/index.html`, obrazy: 
 „Tu dopasowanie zdjęć jest słabsze: mało punktów wspólnych albo duży błąd reprojekcji. System nadal podaje decyzję, ale oznacza ją jako uncertain, żeby człowiek to sprawdził. Wolimy powiedzieć ‘nie jestem pewien’ niż udawać pewność.”
 
 **1:30–2:00 – Liczby i wnioski**
-„Na 16 parach publicznych: wyrównanie i maska porównywalności – IoU 0,990, czyli praktycznie rozwiązane. Decyzja zmiana/brak zmiany – 12 z 16 poprawnie, F1 0,82. Słabszy punkt to dokładność maski zmian – średnie F1 0,23, głównie przez paralaksę. Następny krok: porównanie z tolerancją przesunięcia i dobór progów na dodatkowych parach z MPI-PCB. Dziękujemy.”
+„Na 16 parach publicznych: wyrównanie i maska porównywalności – Na 16 publicznych parach średnie IoU maski porównywalności wyniosło 0,990. Dla pary 007 system oznaczył jednak wyrównanie jako niepewne. Decyzja zmiana/brak zmiany – 12 z 16 poprawnie, F1 0,82. Słabszy punkt to dokładność maski zmian – średnie F1 0,23, głównie przez paralaksę. Następny krok: porównanie z tolerancją przesunięcia i dobór progów na dodatkowych parach z MPI-PCB. Dziękujemy.”
