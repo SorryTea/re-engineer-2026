@@ -7,9 +7,19 @@ bbox-overlap helper.
 
 from __future__ import annotations
 
+import io
+from contextlib import redirect_stdout
+
 import numpy as np
 
-from evaluate_verify import _driver, _overlap, _veto_label
+from evaluate_verify import (
+    _driver,
+    _overlap,
+    _veto_label,
+    _veto_summary,
+    _veto_table,
+    is_veto_eligible,
+)
 
 
 def test_overlap_none_mask_is_zero() -> None:
@@ -54,3 +64,58 @@ def test_veto_label_flips_when_similarity_at_or_above_cutoff() -> None:
 
 def test_veto_label_is_na_for_missing_similarity() -> None:
     assert _veto_label(None, 0.80) == "n/a"
+
+
+def _uncertain_defect_pair_with_vetoable_sim() -> dict:
+    """Pair with uncertain alignment, defect decision, and a driving-candidate
+    similarity high enough that a 0.70 veto would otherwise flip it."""
+    return {
+        "id": "roi_p_007",
+        "align_status": "uncertain",
+        "decision": "defect",
+        "candidates": [
+            {
+                "area": 13366,
+                "coverage": 1.0,
+                "peak": 180,
+                "similarity": 0.755,
+                "bbox": [0, 0, 10, 10],
+            }
+        ],
+    }
+
+
+def test_uncertain_alignment_is_not_veto_eligible() -> None:
+    pair = _uncertain_defect_pair_with_vetoable_sim()
+    assert is_veto_eligible(pair) is False
+
+
+def test_veto_table_uncertain_pair_shows_na_in_every_veto_column(tmp_path) -> None:
+    pair = _uncertain_defect_pair_with_vetoable_sim()
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        _veto_table([pair], tmp_path, {}, [0.70, 0.80, 0.90])
+    lines = [line for line in buf.getvalue().splitlines() if line.startswith("roi_p_007")]
+    assert len(lines) == 1, buf.getvalue()
+    row = lines[0]
+    assert "uncertain" in row
+    assert "defect" in row
+    assert row.count("n/a") == 3
+    assert "flip" not in row
+    assert "keep" not in row
+
+
+def test_veto_summary_counts_uncertain_pair_separately(tmp_path) -> None:
+    pair = _uncertain_defect_pair_with_vetoable_sim()
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        _veto_summary([pair], tmp_path, {}, [0.70])
+    out = buf.getvalue()
+    # baseline row counts one uncertain pair, zero FP/TN/TP/FN
+    baseline_line = next(line for line in out.splitlines() if line.lstrip().startswith("baseline"))
+    assert baseline_line.split() == ["baseline", "0", "0", "0", "0", "1", "-"]
+    # cutoff 0.70 row must agree: still exactly one uncertain pair, nothing vetoed
+    cutoff_line = next(line for line in out.splitlines() if line.lstrip().startswith("0.70"))
+    fields = cutoff_line.split()
+    assert fields[0] == "0.70"
+    assert fields[1:] == ["0", "0", "0", "0", "1", "-"]

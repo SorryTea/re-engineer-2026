@@ -90,6 +90,16 @@ def _veto_label(sim: float | None, cutoff: float) -> str:
     return "flip" if sim >= cutoff else "keep"
 
 
+def is_veto_eligible(pair: dict) -> bool:
+    """Only OK-aligned, baseline-``defect`` pairs are eligible for veto.
+
+    Uncertain or failed alignments are counted separately in the summary and
+    must display ``n/a`` in every veto column of the per-pair table. Shared
+    predicate so both views cannot drift.
+    """
+    return pair.get("align_status") == "ok" and pair.get("decision") == "defect"
+
+
 def _veto_table(pairs: list[dict], gt_root: Path, gt_entries: dict, cutoffs: list[float]) -> None:
     """Print the one-row-per-pair veto-only comparison table."""
     header = (
@@ -105,22 +115,26 @@ def _veto_table(pairs: list[dict], gt_root: Path, gt_entries: dict, cutoffs: lis
         baseline = pair.get("decision", "missing")
         gt_mask = _load_gt_defect(gt_entries.get(pid), gt_root)
 
-        drive, missing = _driver(pair) if baseline == "defect" else (None, None)
-        if baseline != "defect":
-            # Preserve baseline exactly; no veto considered.
+        # Veto is only applicable when alignment is OK and baseline is defect.
+        # For every other case (no_defect baseline, or uncertain / failed
+        # alignment) the summary counts the pair separately; keep the per-pair
+        # columns consistent by showing n/a in every veto column. Alignment
+        # status and baseline decision stay visible as their own fields.
+        if not is_veto_eligible(pair):
             row = (
                 f"{pid:10s} {align_status:9s} {baseline:10s} "
                 f"{'-':>8s} {'-':>8s} {'-':>9s} {'-':>10s} {'-':>8s} "
-                + " ".join(f"{'-':>9s}" for _ in cutoffs)
+                + " ".join(f"{'n/a':>9s}" for _ in cutoffs)
             )
             print(row)
             continue
 
+        drive, missing = _driver(pair)
         if drive is None:
             row = (
                 f"{pid:10s} {align_status:9s} {baseline:10s} "
                 f"{missing:>8s} {missing:>8s} {missing:>9s} {missing:>10s} {'-':>8s} "
-                + " ".join(f"{'-':>9s}" for _ in cutoffs)
+                + " ".join(f"{'n/a':>9s}" for _ in cutoffs)
             )
             print(row)
             continue
@@ -158,9 +172,9 @@ def _veto_summary(pairs: list[dict], gt_root: Path, gt_entries: dict, cutoffs: l
         if align_status != "ok":
             baseline_counts["unc"] += 1
             continue
-        if baseline == "defect" and gt:
+        if is_veto_eligible(pair) and gt:
             baseline_counts["TP"] += 1
-        elif baseline == "defect" and not gt:
+        elif is_veto_eligible(pair) and not gt:
             baseline_counts["FP"] += 1
         elif baseline == "no_defect" and gt:
             baseline_counts["FN"] += 1
@@ -182,7 +196,7 @@ def _veto_summary(pairs: list[dict], gt_root: Path, gt_entries: dict, cutoffs: l
             if align_status != "ok":
                 counts["unc"] += 1
                 continue
-            if baseline != "defect":
+            if not is_veto_eligible(pair):
                 if baseline == "no_defect" and gt:
                     counts["FN"] += 1
                 else:
