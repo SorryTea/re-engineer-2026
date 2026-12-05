@@ -5,19 +5,18 @@ Example::
     uv run python main.py --inputs REalityOrIlusion/inputs.json --out outputs/
 
 Stage choices:
-- ``--aligner``: ``stub`` (identity, until align lands), ``oracle`` (ground-truth
-  valid mask) or ``real`` (``roi.align.align``).
+- ``--aligner``: ``real`` (``roi.align.align``), ``stub`` (identity) or ``oracle``
+  (ground-truth valid mask).
 - ``--detector``: ``real`` (``roi.detect.detect``), ``empty`` (all-zero baseline) or
   ``oracle`` (ground-truth change mask).
 """
 
 import argparse
-import importlib
 import logging
 import sys
 from pathlib import Path
 
-from roi.contracts import Aligner
+from roi.align import align as real_align
 from roi.detect import detect as real_detect
 from roi.io import PairInput, PairRecord, load_pairs
 from roi.oracle import (
@@ -32,14 +31,9 @@ from roi.stubs import empty_detect, identity_align
 DEFAULT_INPUTS = Path("REalityOrIlusion/inputs.json")
 DEFAULT_OUT = Path("outputs")
 GROUND_TRUTH_FILENAME = "ground_truth.json"
-REAL_ALIGNER_MODULES = ("roi.align", "align")
 EXIT_USAGE_ERROR = 2
 
 logger = logging.getLogger("roi")
-
-
-class StageUnavailableError(RuntimeError):
-    """Raised when a requested pipeline stage has not been implemented yet."""
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -47,7 +41,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--inputs", type=Path, default=DEFAULT_INPUTS, help="inputs.json path")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help="output directory")
     parser.add_argument("--ids", nargs="+", help="only process these pair ids")
-    parser.add_argument("--aligner", choices=("stub", "oracle", "real"), default="stub")
+    parser.add_argument("--aligner", choices=("real", "stub", "oracle"), default="real")
     parser.add_argument("--detector", choices=("real", "empty", "oracle"), default="real")
     parser.add_argument(
         "--ground-truth",
@@ -63,7 +57,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         pairs = select_pairs(load_pairs(args.inputs), args.ids)
         make_aligner, make_detector = build_stages(args)
-    except (OSError, ValueError, KeyError, StageUnavailableError) as error:
+    except (OSError, ValueError, KeyError) as error:
         logger.error("%s", error)
         return EXIT_USAGE_ERROR
 
@@ -91,7 +85,7 @@ def build_stages(args: argparse.Namespace) -> tuple[AlignerFactory, DetectorFact
 def aligner_factory(choice: str, masks: dict[str, GroundTruthMasks]) -> AlignerFactory:
     if choice == "oracle":
         return oracle_aligner_factory(masks)
-    aligner = load_real_aligner() if choice == "real" else identity_align
+    aligner = real_align if choice == "real" else identity_align
     return lambda _pair: aligner
 
 
@@ -100,17 +94,6 @@ def detector_factory(choice: str, masks: dict[str, GroundTruthMasks]) -> Detecto
         return oracle_detector_factory(masks)
     detector = real_detect if choice == "real" else empty_detect
     return lambda _pair: detector
-
-
-def load_real_aligner() -> Aligner:
-    for module_name in REAL_ALIGNER_MODULES:
-        try:
-            return importlib.import_module(module_name).align
-        except (ImportError, AttributeError):
-            continue
-    raise StageUnavailableError(
-        "no align(reference, query) found in roi/align.py or align.py yet; use --aligner stub"
-    )
 
 
 def print_summary(records: tuple[PairRecord, ...], out_dir: Path) -> None:
