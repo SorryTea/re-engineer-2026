@@ -41,6 +41,7 @@ class VerificationRecord:
     raw_bbox: tuple[int, int, int, int]  # pre-padding bbox from the detector
     area: int
     coverage: float  # padded-crop fraction inside valid_mask
+    peak: int  # peak intensity residual inside the component (from the detector)
     similarity: float | None
     status: str  # "scored", "unverified"
     reason: str
@@ -162,6 +163,7 @@ def verify_candidates(
             raw_bbox=cand.bbox,
             area=cand.area,
             coverage=cov,
+            peak=cand.peak,
             similarity=None,
             status="unverified",
             reason="",
