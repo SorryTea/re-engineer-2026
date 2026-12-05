@@ -37,7 +37,7 @@ def test_identical_images_report_no_change_and_zero_score() -> None:
 def test_localized_edit_sets_has_change_and_positive_score() -> None:
     ref = _base_image()
     qry = ref.copy()
-    cv2.rectangle(qry, (160, 60), (200, 110), (10, 10, 10), thickness=-1)
+    cv2.rectangle(qry, (160, 60), (200, 110), (255, 255, 255), thickness=-1)
     result = detect(ref, qry, _valid())
     assert result.has_change is True
     assert 0.0 < result.score <= 1.0
@@ -47,7 +47,7 @@ def test_localized_edit_sets_has_change_and_positive_score() -> None:
 def test_empty_valid_mask_collapses_to_no_change() -> None:
     ref = _base_image()
     qry = ref.copy()
-    cv2.rectangle(qry, (160, 60), (200, 110), (10, 10, 10), thickness=-1)
+    cv2.rectangle(qry, (160, 60), (200, 110), (255, 255, 255), thickness=-1)
     empty = np.full((H, W), MASK_OFF, dtype=np.uint8)
     result = detect(ref, qry, empty)
     assert result.has_change is False
@@ -58,7 +58,7 @@ def test_empty_valid_mask_collapses_to_no_change() -> None:
 def test_change_mask_is_clipped_to_valid_region() -> None:
     ref = _base_image()
     qry = ref.copy()
-    cv2.rectangle(qry, (160, 60), (200, 110), (10, 10, 10), thickness=-1)
+    cv2.rectangle(qry, (160, 60), (200, 110), (255, 255, 255), thickness=-1)
     valid = _valid()
     result = detect(ref, qry, valid)
     assert int(((result.change_mask == MASK_ON) & (valid == MASK_OFF)).sum()) == 0

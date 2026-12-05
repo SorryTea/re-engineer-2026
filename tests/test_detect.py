@@ -55,7 +55,7 @@ def test_global_brightness_shift_is_compensated() -> None:
 def test_localized_edit_inside_valid_region_is_flagged() -> None:
     ref = _base_image()
     qry = ref.copy()
-    cv2.rectangle(qry, (160, 60), (200, 110), (10, 10, 10), thickness=-1)
+    cv2.rectangle(qry, (160, 60), (200, 110), (255, 255, 255), thickness=-1)
     r = detect_change(ref, qry, _full_valid_mask())
     assert r.decision == DECISION_DEFECT, r.reason
     ys, xs = np.where(r.change_mask > 0)
@@ -76,7 +76,7 @@ def test_edit_outside_valid_region_is_ignored() -> None:
 def test_empty_valid_mask_is_uncertain() -> None:
     ref = _base_image()
     qry = ref.copy()
-    cv2.rectangle(qry, (160, 60), (200, 110), (10, 10, 10), thickness=-1)
+    cv2.rectangle(qry, (160, 60), (200, 110), (255, 255, 255), thickness=-1)
     empty = np.zeros((H, W), dtype=np.uint8)
     r = detect_change(ref, qry, empty)
     assert r.decision == DECISION_UNCERTAIN
