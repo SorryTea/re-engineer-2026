@@ -18,6 +18,7 @@ from pathlib import Path
 
 from roi.align import align as real_align
 from roi.detect import detect as real_detect
+from roi.gallery import write_gallery
 from roi.io import PairInput, PairRecord, load_pairs
 from roi.oracle import (
     GroundTruthMasks,
@@ -27,6 +28,7 @@ from roi.oracle import (
 )
 from roi.pipeline import AlignerFactory, DetectorFactory, run_pipeline
 from roi.stubs import empty_detect, identity_align
+from roi.visualize import write_overlays
 
 DEFAULT_INPUTS = Path("REalityOrIlusion/inputs.json")
 DEFAULT_OUT = Path("outputs")
@@ -62,7 +64,10 @@ def main(argv: list[str] | None = None) -> int:
         return EXIT_USAGE_ERROR
 
     records = run_pipeline(pairs, args.out, make_aligner, make_detector)
+    write_overlays(args.out, pairs, records)
+    gallery = write_gallery(args.out, records)
     print_summary(records, args.out)
+    print(f"gallery -> {gallery}")
     return 0
 
 
